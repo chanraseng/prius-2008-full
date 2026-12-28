@@ -301,6 +301,17 @@
                 <div class="text-xs text-slate-600 mt-1">មានទុយោបញ្ចេញចំហាយ</div>
               </div>
             </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+              <div>
+                <div class="font-bold text-slate-900">តម្រងសំខាន់ៗទាំង ៣ (Filters)</div>
+                <div class="text-xs text-slate-500">តម្រងប្រេងម៉ាស៊ីន • តម្រងខ្យល់ម៉ាស៊ីន • តម្រងម៉ាស៊ីនត្រជាក់ (AC)</div>
+              </div>
+              <div class="sm:text-right space-y-1">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-bold text-xs border border-sky-200">Oil: 5k–7k • Air/AC: 15k–20k km</span>
+                <div class="text-xs text-slate-600">ផ្លុំសម្អាតតម្រងខ្យល់រៀងរាល់ 10,000 km</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -616,12 +627,23 @@
         <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1" id="category-filters">
           <button onclick="setFilter('all')" data-cat="all" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">ទាំងអស់</button>
           <button onclick="setFilter('ប្រេងម៉ាស៊ីន')" data-cat="ប្រេងម៉ាស៊ីន" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប្រេងម៉ាស៊ីន</button>
+          <button onclick="setFilter('តម្រងប្រេងម៉ាស៊ីន (Oil Filter)')" data-cat="តម្រងប្រេងម៉ាស៊ីន (Oil Filter)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">តម្រងប្រេង</button>
+          <button onclick="setFilter('តម្រងខ្យល់ម៉ាស៊ីន (Engine Air Filter)')" data-cat="តម្រងខ្យល់ម៉ាស៊ីន (Engine Air Filter)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">តម្រងខ្យល់ម៉ាស៊ីន</button>
+          <button onclick="setFilter('តម្រងខ្យល់ម៉ាស៊ីនត្រជាក់ (Cabin/AC Filter)')" data-cat="តម្រងខ្យល់ម៉ាស៊ីនត្រជាក់ (Cabin/AC Filter)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">តម្រង AC</button>
           <button onclick="setFilter('ប្រេងប្រអប់លេខ (ATF WS)')" data-cat="ប្រេងប្រអប់លេខ (ATF WS)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប្រេងប្រអប់លេខ</button>
           <button onclick="setFilter('ទឹកស្អំ (ម៉ាស៊ីន/Inverter)')" data-cat="ទឹកស្អំ (ម៉ាស៊ីន/Inverter)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ទឹកស្អំ</button>
           <button onclick="setFilter('ប្រេងហ្វ្រាំង')" data-cat="ប្រេងហ្វ្រាំង" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប្រេងហ្វ្រាំង</button>
-          <button onclick="setFilter('តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់')" data-cat="តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">តម្រងខ្យល់</button>
+          <button onclick="setFilter('ប៊ូហ្ស៊ី (Spark Plugs)')" data-cat="ប៊ូហ្ស៊ី (Spark Plugs)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប៊ូហ្ស៊ី</button>
+          <button onclick="setFilter('សម្អាត Throttle Body & MAF')" data-cat="សម្អាត Throttle Body & MAF" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">Throttle/MAF</button>
+          <button onclick="setFilter('PCV Valve')" data-cat="PCV Valve" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">PCV Valve</button>
+          <button onclick="setFilter('ខ្សែពានបូមទឹក (Serpentine Belt)')" data-cat="ខ្សែពានបូមទឹក (Serpentine Belt)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ខ្សែពានបូមទឹក</button>
+          <button onclick="setFilter('សម្អាតកង្ហារអាគុយ Hybrid')" data-cat="សម្អាតកង្ហារអាគុយ Hybrid" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">កង្ហារ Hybrid</button>
+          <button onclick="setFilter('លាបខ្លាញ់កាលីបហ្វ្រាំង (Slide Pins)')" data-cat="លាបខ្លាញ់កាលីបហ្វ្រាំង (Slide Pins)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">កាលីបហ្វ្រាំង</button>
           <button onclick="setFilter('សំបកកង់/យ៉ាន់')" data-cat="សំបកកង់/យ៉ាន់" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">សំបកកង់/យ៉ាន់</button>
+          <button onclick="setFilter('ថ្លឹងកង់ & តម្រង់ចង្កូត')" data-cat="ថ្លឹងកង់ & តម្រង់ចង្កូត" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ថ្លឹងកង់/ចង្កូត</button>
           <button onclick="setFilter('អាគុយ (12V/Hybrid)')" data-cat="អាគុយ (12V/Hybrid)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">អាគុយ</button>
+          <button onclick="setFilter('ថ្មតេឡេ Smart Key (CR2032)')" data-cat="ថ្មតេឡេ Smart Key (CR2032)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ថ្មតេឡេ</button>
+          <button onclick="setFilter('កាំបិតទឹកភ្លៀង (Wiper Blades)')" data-cat="កាំបិតទឹកភ្លៀង (Wiper Blades)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">កាំបិតទឹកភ្លៀង</button>
           <button onclick="setFilter('ផ្សេងៗ')" data-cat="ផ្សេងៗ" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ផ្សេងៗ</button>
         </div>
 
@@ -743,62 +765,139 @@
       </div>
 
       <!-- Standard Schedule Panel -->
-      <div id="mpanel-schedule" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 fade-in">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">ប្រេងម៉ាស៊ីន (5W-30)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">5,000 – 7,000 km</span>
+      <div id="mpanel-schedule" class="hidden space-y-5 fade-in">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ប្រេងម៉ាស៊ីន (5W-30)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">5,000 – 7,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ប្តូររួមជាមួយតម្រងប្រេងម៉ាស៊ីន (Oil Filter) ដើម្បីការពារម៉ាស៊ីន 1.5L 1NZ-FXE។</p>
           </div>
-          <p class="text-xs text-slate-600">ប្តូររួមជាមួយតម្រងប្រេងម៉ាស៊ីន (Oil Filter) ដើម្បីការពារម៉ាស៊ីន 1.5L 1NZ-FXE។</p>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">តម្រងខ្យល់ម៉ាស៊ីន (Engine Air Filter)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">20,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ផ្លុំសម្អាតធូលីរៀងរាល់ 10,000 km និងប្តូរថ្មីរៀងរាល់ 20,000 km (ជួយម៉ាស៊ីនស្ទុះ & សន្សំសាំង)។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">តម្រងម៉ាស៊ីនត្រជាក់ (Cabin / AC Filter)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800">15,000 – 20,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">នៅកម្ពុជាធូលីច្រើន គួរពិនិត្យប្តូររៀងរាល់ 15,000–20,000 km ដើម្បីឱ្យខ្យល់ត្រជាក់ល្អ & គ្មានក្លិនផ្អុះ។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ប្រេងប្រអប់លេខ (ATF WS)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">50,000 – 60,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ប្រើតែប្រេងស៊ីន Toyota ATF WS ដើម្បីរក្សាដំណើរការប្រអប់លេខ Hybrid ឱ្យរលូន។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ទឹកស្អំម៉ាស៊ីន & Inverter</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-800">80,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ឆែករៀងរាល់ 10,000 km (ប្តូរដំបូង 160,000 km បន្ទាប់មករៀងរាល់ 80,000 km ពណ៌ផ្កាឈូក)។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ប្រេងហ្វ្រាំង (DOT 3 / 4)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">40,000 – 50,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ឬរៀងរាល់ 2 ឆ្នាំម្តង ដើម្បីការពារសំណើម និងប្រព័ន្ធ ABS/Booster។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ប៊ូហ្ស៊ី (Spark Plugs - Iridium)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">190,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ប្រើ NGK IFR5T11 ឬ Denso SK16R11។ បើចាស់ ម៉ាស៊ីនញ័រពេលព្រឹក និងស៊ីសាំង។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">សម្អាត Throttle Body & MAF</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">40,000 – 50,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ការពារធូលីប្រឡាក់សិនស័រ ដែលធ្វើឱ្យឡានស្ទុះខ្សោយ និងបញ្ឆេះពេលព្រឹកលោតញ័រ។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">សន្ទះបិទបើកខ្យល់ប្រេង (PCV Valve)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">80,000 – 100,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">បើគាំង នឹងធ្វើឱ្យម៉ាស៊ីនស៊ីប្រេងម៉ាស៊ីន (Oil Burning) លឿន (បញ្ហាល្បីនៃម៉ាស៊ីន 1NZ-FXE)។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ខ្សែពានបូមទឹកម៉ាស៊ីន (Belt)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800">ពិនិត្យ 50k / ប្តូរ 100k</span>
+            </div>
+            <p class="text-xs text-slate-600">Prius Gen 2 មានខ្សែពានតែ ១ ខ្សែគត់សម្រាប់បូមទឹកម៉ាស៊ីន។ ប្តូរភ្លាមបើមានស្នាមប្រេះ។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">សម្អាតកង្ហារអាគុយ Hybrid</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">30,000 – 40,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">សំខាន់បំផុតនៅកម្ពុជា! ដោះបោសធូលីកង្ហារត្រជាក់អាគុយកុំឱ្យឡើងកម្តៅឆាប់ខូចអាគុយ។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">លាបខ្លាញ់កាលីបហ្វ្រាំង (Slide Pins)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">20,000 – 30,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">ការពារកាលីបហ្វ្រាំងគាំងជាប់ ដែលធ្វើឱ្យស្បែកហ្វ្រាំងសឹកមិនស្មើគ្នា និងស៊ីសាំង។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ថ្លឹងកង់ & តម្រង់ចង្កូត</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">15,000 – 20,000 km</span>
+            </div>
+            <p class="text-xs text-slate-600">បង្វិលកង់ឱ្យសឹកស្មើគ្នា និងតម្រង់ចង្កូតក្រោយពេលបើកប៉ះជង្ហុកធំៗ (សំខាន់សម្រាប់យ៉ាន់ 18")។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">ថ្មតេឡេ Smart Key (CR2032)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">1.5 – 2 ឆ្នាំម្តង</span>
+            </div>
+            <p class="text-xs text-slate-600">ប្តូរការពារកុំឱ្យដោះទ្វារមិនចេញ ឬបញ្ឆេះឡានមិនឆេះពេលប្រញាប់។</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm">កាំបិតទឹកភ្លៀង (Wiper Blades)</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">1 ឆ្នាំម្តង</span>
+            </div>
+            <p class="text-xs text-slate-600">មុខ: 26" (ឆ្វេង) & 18" (ស្តាំ) • ក្រោយ: 16"។ គួរប្តូរមុនរដូវភ្លៀងនៅកម្ពុជា។</p>
+          </div>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">តម្រងខ្យល់ម៉ាស៊ីន & កាប៊ីន</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">10k / 20k km</span>
+
+        <!-- Monthly DIY Checklist Card -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm border border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold flex items-center gap-2 text-emerald-400">
+            <i data-lucide="check-square" class="w-4 h-4"></i>
+            បញ្ជីត្រួតពិនិត្យសាមញ្ញប្រចាំខែ (Monthly DIY Checklist)
+          </h4>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs text-slate-200">
+            <div class="flex items-start gap-2 bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <i data-lucide="droplet" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span><strong>ឆែកកម្រិតប្រេងម៉ាស៊ីន (Dipstick)៖</strong> ដកមកមើលរៀងរាល់ 2 សប្តាហ៍ម្តង (Prius Gen 2 អាយុកាលច្រើនអាចស៊ីប្រេងបន្តិចបន្តួច)។</span>
+            </div>
+            <div class="flex items-start gap-2 bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <i data-lucide="thermometer" class="w-4 h-4 text-pink-400 shrink-0 mt-0.5"></i>
+              <span><strong>ឆែកទឹកស្អំទាំង ២ ធុង & បូម Inverter៖</strong> មើលឱ្យនៅចន្លោះ LOW–FULL និងមើលចលនាទឹកវិលក្នុងធុង Inverter។</span>
+            </div>
+            <div class="flex items-start gap-2 bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <i data-lucide="gauge" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+              <span><strong>ឆែកសម្ពាធកង់ទាំង ៤ + កង់សាគួរ៖</strong> រក្សាឱ្យនៅ 2.4 bar (មុខ 35 / ក្រោយ 33 PSI) ។</span>
+            </div>
+            <div class="flex items-start gap-2 bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+              <i data-lucide="search" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span><strong>មើលក្រោមឡាន & គូថឡាន៖</strong> ឆែកតំណក់ប្រេង/ទឹកស្អំ និងមើលក្រោមអាគុយ 12V ក្រែងមានទឹកភ្លៀងជ្រាបចូល។</span>
+            </div>
           </div>
-          <p class="text-xs text-slate-600">ពិនិត្យផ្លុំសម្អាតរៀងរាល់ 10,000 km និងប្តូរថ្មីរៀងរាល់ 20,000 km។</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">ប្រេងប្រអប់លេខ (ATF WS)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">50,000 – 60,000 km</span>
-          </div>
-          <p class="text-xs text-slate-600">ប្រើតែប្រេងស៊ីន Toyota ATF WS ដើម្បីរក្សាដំណើរការប្រអប់លេខ Hybrid ឱ្យរលូន។</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">ទឹកស្អំម៉ាស៊ីន & Inverter</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-800">80,000 km</span>
-          </div>
-          <p class="text-xs text-slate-600">ឆែករៀងរាល់ 10,000 km (ប្តូរដំបូង 160,000 km បន្ទាប់មករៀងរាល់ 80,000 km ពណ៌ផ្កាឈូក)។</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">ប្រេងហ្វ្រាំង (DOT 3 / 4)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">40,000 – 50,000 km</span>
-          </div>
-          <p class="text-xs text-slate-600">ឬរៀងរាល់ 2 ឆ្នាំម្តង ដើម្បីការពារសំណើម និងប្រព័ន្ធ ABS/Booster។</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">សម្អាតកង្ហារអាគុយ Hybrid</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">30,000 – 40,000 km</span>
-          </div>
-          <p class="text-xs text-slate-600">សំខាន់បំផុតនៅកម្ពុជា! ដោះបោសធូលីកង្ហារត្រជាក់អាគុយកុំឱ្យឡើងកម្តៅឆាប់ខូចអាគុយ។</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">បង្វិលកង់ & សម្ពាធកង់</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">10,000 km / ប្រចាំខែ</span>
-          </div>
-          <p class="text-xs text-slate-600">បង្វិលកង់ឱ្យសឹកស្មើគ្នា និងឆែកសម្ពាធកង់ 2.4 bar រៀងរាល់ខែ។</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-900 text-sm">ស្បែកហ្វ្រាំង (Brake Pads)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">ពិនិត្យ 40,000 km</span>
-          </div>
-          <p class="text-xs text-slate-600">Prius ប្រើប្រព័ន្ធ Regen Braking ដូច្នេះស្បែកហ្វ្រាំងប្រើបានយូរជាងឡានធម្មតា។</p>
         </div>
       </div>
     </section>
@@ -857,12 +956,23 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">ប្រភេទការថែទាំ</label>
           <select id="rec-category" onchange="autoSuggestNextOdo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
             <option value="ប្រេងម៉ាស៊ីន">ប្រេងម៉ាស៊ីន</option>
+            <option value="តម្រងប្រេងម៉ាស៊ីន (Oil Filter)">តម្រងប្រេងម៉ាស៊ីន (Oil Filter)</option>
+            <option value="តម្រងខ្យល់ម៉ាស៊ីន (Engine Air Filter)">តម្រងខ្យល់ម៉ាស៊ីន (Engine Air Filter)</option>
+            <option value="តម្រងខ្យល់ម៉ាស៊ីនត្រជាក់ (Cabin/AC Filter)">តម្រងខ្យល់ម៉ាស៊ីនត្រជាក់ (Cabin/AC Filter)</option>
             <option value="ប្រេងប្រអប់លេខ (ATF WS)">ប្រេងប្រអប់លេខ (ATF WS)</option>
             <option value="ទឹកស្អំ (ម៉ាស៊ីន/Inverter)">ទឹកស្អំ (ម៉ាស៊ីន/Inverter)</option>
             <option value="ប្រេងហ្វ្រាំង">ប្រេងហ្វ្រាំង</option>
-            <option value="តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់">តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់</option>
+            <option value="ប៊ូហ្ស៊ី (Spark Plugs)">ប៊ូហ្ស៊ី (Spark Plugs)</option>
+            <option value="សម្អាត Throttle Body & MAF">សម្អាត Throttle Body & MAF</option>
+            <option value="PCV Valve">PCV Valve</option>
+            <option value="ខ្សែពានបូមទឹក (Serpentine Belt)">ខ្សែពានបូមទឹក (Serpentine Belt)</option>
+            <option value="សម្អាតកង្ហារអាគុយ Hybrid">សម្អាតកង្ហារអាគុយ Hybrid</option>
+            <option value="លាបខ្លាញ់កាលីបហ្វ្រាំង (Slide Pins)">លាបខ្លាញ់កាលីបហ្វ្រាំង (Slide Pins)</option>
             <option value="សំបកកង់/យ៉ាន់">សំបកកង់/យ៉ាន់</option>
+            <option value="ថ្លឹងកង់ & តម្រង់ចង្កូត">ថ្លឹងកង់ & តម្រង់ចង្កូត</option>
             <option value="អាគុយ (12V/Hybrid)">អាគុយ (12V/Hybrid)</option>
+            <option value="ថ្មតេឡេ Smart Key (CR2032)">ថ្មតេឡេ Smart Key (CR2032)</option>
+            <option value="កាំបិតទឹកភ្លៀង (Wiper Blades)">កាំបិតទឹកភ្លៀង (Wiper Blades)</option>
             <option value="ផ្សេងៗ">ផ្សេងៗ</option>
           </select>
         </div>
@@ -1012,12 +1122,24 @@
     // Category default intervals (km)
     const INTERVAL_MAP = {
       'ប្រេងម៉ាស៊ីន': 5000,
+      'តម្រងប្រេងម៉ាស៊ីន (Oil Filter)': 5000,
+      'តម្រងខ្យល់ម៉ាស៊ីន (Engine Air Filter)': 20000,
+      'តម្រងខ្យល់ម៉ាស៊ីនត្រជាក់ (Cabin/AC Filter)': 15000,
       'ប្រេងប្រអប់លេខ (ATF WS)': 50000,
       'ទឹកស្អំ (ម៉ាស៊ីន/Inverter)': 80000,
       'ប្រេងហ្វ្រាំង': 40000,
+      'ប៊ូហ្ស៊ី (Spark Plugs)': 190000,
+      'សម្អាត Throttle Body & MAF': 40000,
+      'PCV Valve': 80000,
+      'ខ្សែពានបូមទឹក (Serpentine Belt)': 100000,
+      'សម្អាតកង្ហារអាគុយ Hybrid': 30000,
+      'លាបខ្លាញ់កាលីបហ្វ្រាំង (Slide Pins)': 25000,
       'តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់': 20000,
       'សំបកកង់/យ៉ាន់': 40000,
+      'ថ្លឹងកង់ & តម្រង់ចង្កូត': 15000,
       'អាគុយ (12V/Hybrid)': 0,
+      'ថ្មតេឡេ Smart Key (CR2032)': 0,
+      'កាំបិតទឹកភ្លៀង (Wiper Blades)': 0,
       'ផ្សេងៗ': 0
     };
 
