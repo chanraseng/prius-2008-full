@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toyota Prius 2008 — សៀវភៅណែនាំ & តាមដានការថែទាំ</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts for crisp Khmer typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Sans+Khmer:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['"Kantumruy Pro"', '"Noto Sans Khmer"', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0f172a',
+            slateCard: '#1e293b',
+            hybrid: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth transition for tabs & accordions */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-8">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-emerald-500/30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="car-front" class="w-6 h-6 text-slate-900"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-snug">Toyota Prius 2008 <span class="text-emerald-400 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 ml-1">Gen 2 • US</span></h1>
+          <p class="text-xs text-slate-300">សៀវភៅណែនាំបច្ចេកទេស & តាមដានការថែទាំ</p>
+        </div>
+      </div>
+
+      <!-- Desktop Major Navigation -->
+      <nav class="hidden md:flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700">
+        <button onclick="switchMainTab('standards')" id="nav-desk-standards" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-emerald-600 text-white shadow">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          ស្តង់ដារ & បច្ចេកទេស
+        </button>
+        <button onclick="switchMainTab('maintenance')" id="nav-desk-maintenance" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:text-white">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          ការថែទាំ & កំណត់ត្រា
+        </button>
+      </nav>
+
+      <!-- Cloud Status Indicator -->
+      <div id="sync-status" class="flex items-center gap-1.5 text-[11px] bg-slate-800/80 px-2.5 py-1.5 rounded-full border border-slate-700 text-slate-300 shrink-0" title="ស្ថានភាពរក្សាទុកទិន្នន័យ">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="sync-text" class="hidden sm:inline">កំពុងភ្ជាប់...</span>
+      </div>
+    </div>
+
+    <!-- Google (Gmail) Authentication & Cloud Sync Bar -->
+    <div class="bg-slate-800/90 border-t border-slate-700/80">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
+        <!-- Signed-Out View -->
+        <div id="auth-signed-out" class="w-full flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <i data-lucide="cloud-off" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <span>Log in ដើម្បី <strong>Sync ទិន្នន័យ</strong> ឆ្លងទូរស័ព្ទ/កុំព្យូទ័រ</span>
+          </div>
+          <button onclick="window.handleGoogleSignIn()" id="btn-google-login" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold shadow flex items-center gap-2 transition active:scale-95">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Log in ជាមួយ Google (Gmail)
+          </button>
+        </div>
+
+        <!-- Signed-In View -->
+        <div id="auth-signed-in" class="hidden w-full flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="user-photo" src="https://placehold.co/40x40/10b981/ffffff?text=G" onerror="this.src='https://placehold.co/40x40/10b981/ffffff?text=G'" alt="Profile" class="w-8 h-8 rounded-full border-2 border-emerald-400 object-cover shrink-0" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="user-name" class="text-xs font-bold text-white truncate">អ្នកប្រើប្រាស់</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold flex items-center gap-1 shrink-0">
+                  <i data-lucide="cloud-check" class="w-3 h-3"></i>
+                  បានរក្សាទុកលើ Cloud
+                </span>
+              </div>
+              <div id="user-email" class="text-[11px] text-slate-400 truncate">email@gmail.com</div>
+            </div>
+          </div>
+          <button onclick="window.handleSignOut()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-red-600/90 text-slate-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            ចាកចេញ (Sign out)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-5 pb-6 space-y-6">
+
+    <!-- ============================================================ -->
+    <!-- MAJOR SECTION 1: ស្តង់ដារ & បច្ចេកទេស (Standards & Car Manual) -->
+    <!-- ============================================================ -->
+    <section id="section-standards" class="fade-in space-y-5">
+      
+      <!-- Sub-navigation pills -->
+      <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+        <button onclick="switchSubTab('specs')" id="sub-specs" class="sub-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
+          ស្តង់ដារដើម vs លេង
+        </button>
+        <button onclick="switchSubTab('manual')" id="sub-manual" class="sub-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+          <i data-lucide="compass" class="w-4 h-4 text-emerald-600"></i>
+          របៀបប្រើប្រាស់ឡាន
+        </button>
+        <button onclick="switchSubTab('seasons')" id="sub-seasons" class="sub-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+          <i data-lucide="cloud-sun" class="w-4 h-4 text-emerald-600"></i>
+          ទិកនិចតាមរដូវកាល (កម្ពុជា)
+        </button>
+      </div>
+
+      <!-- SUB-TAB 1.1: Specs Comparison (Original vs Upgraded) -->
+      <div id="panel-specs" class="space-y-4 fade-in">
+        <!-- Quick Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 mb-1 flex items-center gap-1.5"><i data-lucide="cpu" class="w-3.5 h-3.5 text-emerald-600"></i> ម៉ាស៊ីន</div>
+            <div class="text-sm font-bold text-slate-900">1.5L 1NZ-FXE</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">Hybrid (~110 hp)</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 mb-1 flex items-center gap-1.5"><i data-lucide="circle-dot" class="w-3.5 h-3.5 text-emerald-600"></i> គោលដៅកង់</div>
+            <div class="text-sm font-bold text-slate-900">215/45R17</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">PCD 5x100 • 54.1mm</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 mb-1 flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-600"></i> សម្ពាធកង់</div>
+            <div class="text-sm font-bold text-slate-900">2.4 bar</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">មុខ 35 / ក្រោយ 33 PSI</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 mb-1 flex items-center gap-1.5"><i data-lucide="droplets" class="w-3.5 h-3.5 text-emerald-600"></i> ប្រេងម៉ាស៊ីន</div>
+            <div class="text-sm font-bold text-slate-900">5W-30</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Full Synthetic (~3.7L)</div>
+          </div>
+        </div>
+
+        <!-- Wheel & Tire Strategy Highlight Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="disc" class="w-5 h-5 text-emerald-400"></i>
+              ការប្រៀបធៀបយ៉ាន់ & សំបកកង់ (ដើម vs លេង)
+            </h2>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium">បច្ចេកទេសសំខាន់</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs">
+                  <th class="p-3.5 font-semibold">ប្រភេទ</th>
+                  <th class="p-3.5 font-semibold">ទំហំ</th>
+                  <th class="p-3.5 font-semibold">ការជិះ & ស៊ីសាំង</th>
+                  <th class="p-3.5 font-semibold">សម្គាល់បច្ចេកទេស</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-semibold text-slate-900">ស្តង់ដារដើម (OEM)</td>
+                  <td class="p-3.5 font-mono font-bold text-slate-800">185/65R15</td>
+                  <td class="p-3.5 text-emerald-700 font-medium">ទន់បំផុត • ស៊ីសាំងតិចបំផុត</td>
+                  <td class="p-3.5 text-slate-600 text-xs">PCD 5x100, ស្នូលកង់ 54.1mm</td>
+                </tr>
+                <tr class="bg-emerald-50/70 hover:bg-emerald-50">
+                  <td class="p-3.5 font-bold text-emerald-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    គោលដៅលេង (ល្អបំផុត)
+                  </td>
+                  <td class="p-3.5 font-mono font-bold text-emerald-700">215/45R17</td>
+                  <td class="p-3.5 text-emerald-800 font-semibold">តុល្យភាពល្អ (ស្អាត • ទន់ • ស៊ីសាំងតិច)</td>
+                  <td class="p-3.5 text-slate-700 text-xs">មិនកកិតប៉ូហ្គារ • ត្រូវដាក់កងទប់ស្នូល (Hub Ring 54.1mm)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-semibold text-amber-700">កំពុងប្រើបច្ចុប្បន្ន</td>
+                  <td class="p-3.5 font-mono font-bold text-amber-700">225/40R18</td>
+                  <td class="p-3.5 text-slate-700">រាងរឹង/រលាក់ • ស៊ីសាំងជាង R15/R17</td>
+                  <td class="p-3.5 text-slate-600 text-xs">Blackhawk UHP AS • ឆែកសិនស័រ TPMS ពេលប្តូរ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-slate-50 px-4 py-3 text-xs text-slate-600 border-t border-slate-200 flex items-start gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>សម្ពាធកង់ស្តង់ដារ៖</strong> សប់ <strong>35 PSI (~2.4 bar) មុខ</strong> និង <strong>33 PSI (~2.3 bar) ក្រោយ</strong> (ឬ <strong>2.4 bar ទាំង ៤ គ្រាប់</strong> សម្រាប់ភាពងាយស្រួល និងជួយសន្សំសំចៃសាំង)។</span>
+          </div>
+        </div>
+
+        <!-- Complete Fluid & Mechanical Specs Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-600"></i>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">ស្តង់ដារប្រេង ទឹកស្អំ និងបច្ចេកទេសសំខាន់ៗ</h2>
+          </div>
+          <div class="divide-y divide-slate-100 text-sm">
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+              <div>
+                <div class="font-bold text-slate-900">ប្រេងម៉ាស៊ីន (Engine Oil)</div>
+                <div class="text-xs text-slate-500">ប្តូររួមជាមួយតម្រងប្រេង (Oil Filter)</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold text-xs border border-emerald-200">5W-30 Full Synthetic</span>
+                <div class="text-xs text-slate-600 mt-1">ចំណុះ ≈ <strong>3.7 លីត្រ</strong></div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+              <div>
+                <div class="font-bold text-slate-900">ប្រេងប្រអប់លេខ Hybrid (Transaxle Fluid)</div>
+                <div class="text-xs text-red-600 font-medium">⚠️ ប្រើបានតែប្រេងស៊ីន Toyota ATF WS ប៉ុណ្ណោះ</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-bold text-xs border border-blue-200">Toyota Genuine ATF WS</span>
+                <div class="text-xs text-slate-600 mt-1">ចំណុះ ≈ <strong>3.8 លីត្រ (4 quarts)</strong></div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+              <div>
+                <div class="font-bold text-slate-900">ទឹកស្អំ (Coolant — មាន ២ ប្រព័ន្ធដាច់ដោយឡែក)</div>
+                <div class="text-xs text-slate-500">១. ទឹកស្អំម៉ាស៊ីន (Engine) & ២. ទឹកស្អំ Inverter Hybrid</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-pink-50 text-pink-700 font-bold text-xs border border-pink-200">Toyota Super Long Life (ពណ៌ផ្កាឈូក 50/50)</span>
+                <div class="text-xs text-slate-600 mt-1">កុំលាយទឹកស្អំពណ៌ផ្សេង</div>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+              <div>
+                <div class="font-bold text-slate-900">ប្រេងហ្វ្រាំង (Brake Fluid)</div>
+                <div class="text-xs text-slate-500">ប្រព័ន្ធហ្វ្រាំងអគ្គិសនី Regenerative</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs border border-slate-200">DOT 3 ឬ DOT 4</span>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+              <div>
+                <div class="font-bold text-slate-900">អាគុយ 12V (Auxiliary Battery)</div>
+                <div class="text-xs text-slate-500">ទីតាំងនៅខាងក្រោយស្តាំ (គូថឡាន)</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold text-xs border border-amber-200">S46B24R (AGM)</span>
+                <div class="text-xs text-slate-600 mt-1">មានទុយោបញ្ចេញចំហាយ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1.2: Driving & Operation Manual -->
+      <div id="panel-manual" class="hidden space-y-4 fade-in">
+        
+        <!-- Starting & Parking -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="power" class="w-4 h-4"></i></span>
+              ការចាប់ផ្តើមបញ្ឆេះ (Starting)
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>ជាន់ហ្វ្រាំងឱ្យជាប់ រួចចុចប៊ូតុង <strong>POWER</strong> ម្តង រហូតលោតពាក្យពណ៌បៃតង <strong class="text-emerald-700">READY</strong> លើកុងទ័រ ទើបអាចចេញដំណើរបាន។</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="key-round" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                <span>ប៊ូតុង <strong>KEY</strong> ក្រោមដៃចង្កូត៖ ចុចលោតចេញ (ON) = ប្រើ Smart Key ធម្មតា។ ចុចកប់ចូល (OFF) = បិទ Smart Key ដើម្បីសន្សំភ្លើងអាគុយ 12V ពេលចតទុកចោលយូរថ្ងៃ។</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i data-lucide="square-parking" class="w-4 h-4"></i></span>
+              ការឈប់ និងចត (Stopping & Parking)
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>ពេលឈប់ស្ងៀម ត្រូវចុចប៊ូតុង <strong>P</strong> (ពិនិត្យឱ្យឃើញ<strong>ភ្លើងពណ៌បៃតង</strong>ភ្លឺ) មុនពេលចុចប៊ូតុង <strong>POWER</strong> ពន្លត់ម៉ាស៊ីន។</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                <span>ពេលចតលើចំណោត៖ ត្រូវជាន់<strong>ហ្វ្រាំងដៃ (ជើងខាងឆ្វេង)</strong> មុននឹងចុចប៊ូតុង <strong>P</strong> ដើម្បីកុំឱ្យទម្ងន់ឡានសង្កត់លើប្រអប់លេខ។</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EV vs Gas & Transmission -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="zap" class="w-4 h-4"></i></span>
+            ការប្តូររវាងថាមពលអគ្គិសនី (EV) & សាំង (Gas)
+          </h3>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="font-bold text-emerald-800">0 – 40 km/h (EV Mode)</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">ជាន់ហ្គែរស្រាលៗ & អាគុយមានភ្លើងគ្រប់ ម៉ាស៊ីនសាំងនឹងរលត់ស្ងាត់ រត់ដោយម៉ូទ័រអគ្គិសនីសុទ្ធ។</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-bold text-amber-800">&gt; 45 km/h (Gas Engine)</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">ម៉ាស៊ីនសាំងចាប់ផ្តើមបញ្ឆេះអូសឡាន និងសាកភ្លើងចូលអាគុយ។ បើជាន់ស្ទុះខ្លាំង ឬអាគុយទាប ក៏ស៊ីសាំងដែរ។</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="font-bold text-blue-800">ទិកនិច Pulse & Glide</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">ដល់ល្បឿន 50–60 km/h ដកជើងពីហ្គែរ ១ វិនាទី រួចទប់ហ្គែរស្រាលៗ ដើម្បីឱ្យម៉ាស៊ីនសាំងរលត់សន្សំសាំងបំផុត។</p>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4">
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">មុខងារប្រអប់លេខ (Shift Modes)</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900 text-sm block">D</strong>ទៅមុខ (បើកបរធម្មតា)</div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-indigo-700 text-sm block">B</strong>ហ្វ្រាំងម៉ាស៊ីន (ចុះចំណោតភ្នំចោត)</div>
+              <div class="p-3 rounded-xl bg-red-50 border border-red-200"><strong class="text-red-700 text-sm block">N ⚠️</strong>លេខទំនេរ — <strong>មិនសាកភ្លើងចូលអាគុយ Hybrid ទេ!</strong></div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><strong class="text-emerald-700 text-sm block">P</strong>ចាក់សោប្រអប់លេខ (ភ្លើងបៃតងភ្លឺ)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cruise Control & TPMS -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="gauge" class="w-4 h-4"></i></span>
+              របៀបប្រើ Cruise Control
+            </h3>
+            <ol class="space-y-2 text-sm text-slate-700 list-decimal list-inside">
+              <li>បើកបរឱ្យដល់ល្បឿន <strong>លើសពី 40 km/h (25 MPH)</strong> ឡើងទៅ។</li>
+              <li>ចុចប៊ូតុង <strong>ON/OFF</strong> នៅចុងដង (ភ្លើង <strong>CRUISE</strong> បៃតងលោត)។</li>
+              <li>សង្កត់ដងចុះក្រោម (<strong>- SET</strong>) ម្តង រួចដកជើងពីហ្គែរ។</li>
+              <li>រុញឡើងលើ (<strong>+ RES</strong>) ដើម្បីបង្កើនល្បឿន / ទាញមកក្រោយ (<strong>CANCEL</strong>) ឬជាន់ហ្វ្រាំងដើម្បីផ្តាច់។</li>
+            </ol>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="alert-circle" class="w-4 h-4"></i></span>
+              ភ្លើងសម្ពាធកង់ TPMS (!) & ប៊ូតុង SET
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li><strong>របៀប Reset៖</strong> ពន្លត់ឡាន → កុំជាន់ហ្វ្រាំង ចុច <strong>POWER ២ ដង (IG-ON)</strong> → ចុចប៊ូតុង <strong>(!) SET</strong> ក្រោមដៃចង្កូតជាប់ 5–10 វិនាទី។</li>
+              <li class="text-xs bg-amber-50 p-2.5 rounded-lg border border-amber-200 text-amber-900">
+                <strong>ចំណាំ៖</strong> បើពេលបញ្ឆេះដំបូងភ្លើង <strong>(!)</strong> ភ្លឹបភ្លែតៗ ១ នាទីទើបភ្លឺជាប់ = សិនស័រក្នុងកង់អស់ថ្ម ឬម្ចាស់មុនអត់បានដាក់សិនស័រលើយ៉ាន់ R18 ទេ (នៅតែបើកបរបានសុវត្ថិភាព ឱ្យតែឆែកខ្យល់គ្រប់ 2.4 bar)។
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Climate °F to °C & TRIP A/B -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center"><i data-lucide="thermometer" class="w-4 h-4"></i></span>
+              តារាងសីតុណ្ហភាពម៉ាស៊ីនត្រជាក់ (°F → °C)
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 text-sm">68°F</div>
+                <div class="text-cyan-700 font-semibold">≈ 20°C</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">ត្រជាក់ខ្លាំង</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="font-bold text-slate-900 text-sm">72°F</div>
+                <div class="text-emerald-700 font-semibold">≈ 22°C</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">ល្មមស្រួល</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="font-bold text-slate-900 text-sm">75°F</div>
+                <div class="text-emerald-700 font-semibold">≈ 24°C</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">សន្សំសំចៃ</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 text-sm">79°F</div>
+                <div class="text-amber-700 font-semibold">≈ 26°C</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">ក្តៅឧណ្ហៗ</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">ពេលដាក់ <strong>68°F</strong> ជាមួយប៊ូតុង <strong>AUTO</strong> កង្ហារនឹងបក់ល្បឿនខ្ពស់ (HI) លឺសូរខ្លាំងជារឿងធម្មតា។</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center"><i data-lucide="route" class="w-4 h-4"></i></span>
+              ការប្រើប្រាស់ TRIP A & TRIP B
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li><strong>TRIP A៖</strong> Reset ទៅ 0.0 រាល់ពេលចាក់សាំងពេញធុង ដើម្បីតាមដានថាសាំង ១ ធុងជិះបានប៉ុន្មាន km។</li>
+              <li><strong>TRIP B៖</strong> ទុករាប់គីឡូម៉ែត្រប្តូរប្រេងម៉ាស៊ីន ឬចម្ងាយផ្លូវធ្វើដំណើរម្តងៗ។</li>
+              <li class="text-xs text-slate-500">ចុចប៊ូតុង <strong>ODO/TRIP</strong> ឱ្យជាប់ 2–3 វិនាទីលើ TRIP A ឬ B ដើម្បី Reset ទៅ 0.0។</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1.3: Cambodia Seasonal Tips -->
+      <div id="panel-seasons" class="hidden grid md:grid-cols-3 gap-4 fade-in">
+        <!-- Hot Season -->
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white flex items-center gap-2.5">
+            <i data-lucide="sun" class="w-6 h-6"></i>
+            <div>
+              <h3 class="font-bold text-base">រដូវក្តៅ</h3>
+              <p class="text-xs text-amber-100">មីនា – ឧសភា</p>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 text-sm text-slate-700 flex-1">
+            <div class="flex items-start gap-2">
+              <i data-lucide="fan" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <span><strong>រន្ធខ្យល់អាគុយ Hybrid៖</strong> នៅចំហៀងកៅអីក្រោយខាងស្តាំ — ត្រូវរក្សាឱ្យស្អាត គ្មានកន្សែង ឬឥវ៉ាន់បាំងជិត!</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="snowflake" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <span><strong>ម៉ាស៊ីនត្រជាក់៖</strong> ដាក់ចន្លោះ <strong>72°F – 75°F</strong> ដើម្បីជួយឱ្យអាគុយ Hybrid ត្រជាក់ល្អ និងប្រើបានយូរ។</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="droplet" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <span><strong>ទឹកស្អំ៖</strong> ឆែកកម្រិតទឹកស្អំទាំង ២ ធុង (ម៉ាស៊ីន និង Inverter) ឱ្យនៅគ្រប់កម្រិត FULL។</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cool Season -->
+        <div class="bg-white rounded-2xl border border-sky-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-sky-500 to-cyan-600 p-4 text-white flex items-center gap-2.5">
+            <i data-lucide="wind" class="w-6 h-6"></i>
+            <div>
+              <h3 class="font-bold text-base">រដូវរងា/ត្រជាក់</h3>
+              <p class="text-xs text-sky-100">វិច្ឆិកា – កុម្ភៈ (គ្មានព្រិល)</p>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 text-sm text-slate-700 flex-1">
+            <div class="flex items-start gap-2">
+              <i data-lucide="timer" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+              <span><strong>កម្តៅម៉ាស៊ីនពេលព្រឹក៖</strong> មិនបាច់បញ្ឆេះចោលយូរទេ! គ្រាន់តែលោត <strong>READY</strong> រួចបើកចេញយឺតៗ ១–២ នាទីដំបូង។</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="gauge" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+              <span><strong>សម្ពាធកង់៖</strong> ពេលអាកាសធាតុត្រជាក់ខ្លាំងពេលព្រឹក សម្ពាធខ្យល់កង់អាចធ្លាក់ 1–2 PSI — គួរឆែកសប់ឱ្យគ្រប់ 2.4 bar។</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="battery-charging" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+              <span><strong>អាគុយ 12V៖</strong> ឆែកកម្លាំងភ្លើងអាគុយ 12V ក្រែងចុះខ្សោយពេលអាកាសធាតុត្រជាក់។</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rain / Mud / Flood Season -->
+        <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-4 text-white flex items-center gap-2.5">
+            <i data-lucide="cloud-rain" class="w-6 h-6"></i>
+            <div>
+              <h3 class="font-bold text-base">ភ្លៀង ភក់ & ទឹកលិច</h3>
+              <p class="text-xs text-emerald-100">មិថុនា – តុលា (ប្រុងប្រយ័ត្នខ្ពស់!)</p>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 text-sm text-slate-700 flex-1">
+            <div class="flex items-start gap-2 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-900">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
+              <span><strong>ហាមបើកកាត់ទឹកជ្រៅ!</strong> កុំឱ្យទឹកលិចលើសគែមក្រោមទ្វារ ឬដុំកង់ (ការពារខ្សែភ្លើងតង់ស្យុងខ្ពស់ & Inverter)។ បើរលត់ក្នុងទឹក <strong>ហាមបញ្ឆេះឡើងវិញដាច់ខាត</strong>។</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span><strong>លាងភក់ក្រោមតួ៖</strong> បន្ទាប់ពីបើកកាត់ភក់ ត្រូវបាញ់ទឹកលាងក្រោមតួឡាន និងស្លាបធុងទឹកកុំឱ្យកកស្ទះកម្តៅ។</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="eye" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span>ឆែកកាំបិតទឹកភ្លៀង និងតម្រងខ្យល់ម៉ាស៊ីនត្រជាក់ (ការពារក្លិនផ្អុះ)។</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MAJOR SECTION 2: ការថែទាំប្រចាំ & កំណត់ត្រា (Maintenance)      -->
+    <!-- ============================================================ -->
+    <section id="section-maintenance" class="hidden fade-in space-y-6">
+
+      <!-- Dashboard Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Current Odometer (Editable) -->
+        <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-sm border border-slate-800 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i> គីឡូម៉ែត្របច្ចុប្បន្ន</span>
+            <button onclick="openOdoModal()" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+              <i data-lucide="edit-2" class="w-3 h-3"></i> កែ
+            </button>
+          </div>
+          <div class="mt-2">
+            <span id="dash-odo" class="text-2xl font-bold tracking-tight font-mono">0</span>
+            <span class="text-xs text-slate-400 ml-1">km</span>
+          </div>
+        </div>
+
+        <!-- Last Oil Change -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="text-xs text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="droplets" class="w-4 h-4 text-emerald-600"></i> ប្តូរប្រេងម៉ាស៊ីនចុងក្រោយ
+          </div>
+          <div class="mt-2">
+            <span id="dash-last-oil" class="text-xl font-bold text-slate-900 font-mono">—</span>
+            <span class="text-xs text-slate-500 ml-1" id="dash-last-oil-unit"></span>
+          </div>
+        </div>
+
+        <!-- Next Due Status -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span class="flex items-center gap-1.5"><i data-lucide="bell" class="w-4 h-4 text-amber-500"></i> ដល់ពេលប្តូរប្រេងម៉ាស៊ីន</span>
+            <span id="dash-oil-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">មិនទាន់មាន</span>
+          </div>
+          <div class="mt-2">
+            <span id="dash-next-oil" class="text-xl font-bold text-slate-900 font-mono">—</span>
+            <span class="text-xs text-slate-500 ml-1" id="dash-next-oil-sub"></span>
+          </div>
+        </div>
+
+        <!-- Total Spent -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="text-xs text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i> ចំណាយថែទាំសរុប
+          </div>
+          <div class="mt-2">
+            <span class="text-2xl font-bold text-emerald-700 font-mono">$<span id="dash-total-spent">0.00</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maintenance Sub-tabs -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2">
+          <button onclick="switchMaintSub('logbook')" id="msub-logbook" class="msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-emerald-400"></i>
+            កំណត់ត្រាថែទាំ (Save)
+          </button>
+          <button onclick="switchMaintSub('schedule')" id="msub-schedule" class="msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+            <i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-600"></i>
+            កាលវិភាគស្តង់ដារ
+          </button>
+        </div>
+
+        <button onclick="openRecordModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-600/20 flex items-center gap-2 transition active:scale-95">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          បន្ថែមកំណត់ត្រាថ្មី
+        </button>
+      </div>
+
+      <!-- Logbook Panel -->
+      <div id="mpanel-logbook" class="space-y-4 fade-in">
+        <!-- Category Filter -->
+        <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1" id="category-filters">
+          <button onclick="setFilter('all')" data-cat="all" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">ទាំងអស់</button>
+          <button onclick="setFilter('ប្រេងម៉ាស៊ីន')" data-cat="ប្រេងម៉ាស៊ីន" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប្រេងម៉ាស៊ីន</button>
+          <button onclick="setFilter('ប្រេងប្រអប់លេខ (ATF WS)')" data-cat="ប្រេងប្រអប់លេខ (ATF WS)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប្រេងប្រអប់លេខ</button>
+          <button onclick="setFilter('ទឹកស្អំ (ម៉ាស៊ីន/Inverter)')" data-cat="ទឹកស្អំ (ម៉ាស៊ីន/Inverter)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ទឹកស្អំ</button>
+          <button onclick="setFilter('ប្រេងហ្វ្រាំង')" data-cat="ប្រេងហ្វ្រាំង" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ប្រេងហ្វ្រាំង</button>
+          <button onclick="setFilter('តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់')" data-cat="តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">តម្រងខ្យល់</button>
+          <button onclick="setFilter('សំបកកង់/យ៉ាន់')" data-cat="សំបកកង់/យ៉ាន់" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">សំបកកង់/យ៉ាន់</button>
+          <button onclick="setFilter('អាគុយ (12V/Hybrid)')" data-cat="អាគុយ (12V/Hybrid)" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">អាគុយ</button>
+          <button onclick="setFilter('ផ្សេងៗ')" data-cat="ផ្សេងៗ" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ផ្សេងៗ</button>
+        </div>
+
+        <!-- Records Container -->
+        <div id="records-list" class="space-y-3">
+          <!-- Dynamically populated -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            កំពុងផ្ទុកទិន្នន័យ...
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Schedule Panel -->
+      <div id="mpanel-schedule" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 fade-in">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">ប្រេងម៉ាស៊ីន (5W-30)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">5,000 – 7,000 km</span>
+          </div>
+          <p class="text-xs text-slate-600">ប្តូររួមជាមួយតម្រងប្រេងម៉ាស៊ីន (Oil Filter) ដើម្បីការពារម៉ាស៊ីន 1.5L 1NZ-FXE។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">តម្រងខ្យល់ម៉ាស៊ីន & កាប៊ីន</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">10k / 20k km</span>
+          </div>
+          <p class="text-xs text-slate-600">ពិនិត្យផ្លុំសម្អាតរៀងរាល់ 10,000 km និងប្តូរថ្មីរៀងរាល់ 20,000 km។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">ប្រេងប្រអប់លេខ (ATF WS)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">50,000 – 60,000 km</span>
+          </div>
+          <p class="text-xs text-slate-600">ប្រើតែប្រេងស៊ីន Toyota ATF WS ដើម្បីរក្សាដំណើរការប្រអប់លេខ Hybrid ឱ្យរលូន។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">ទឹកស្អំម៉ាស៊ីន & Inverter</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-800">80,000 km</span>
+          </div>
+          <p class="text-xs text-slate-600">ឆែករៀងរាល់ 10,000 km (ប្តូរដំបូង 160,000 km បន្ទាប់មករៀងរាល់ 80,000 km ពណ៌ផ្កាឈូក)។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">ប្រេងហ្វ្រាំង (DOT 3 / 4)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">40,000 – 50,000 km</span>
+          </div>
+          <p class="text-xs text-slate-600">ឬរៀងរាល់ 2 ឆ្នាំម្តង ដើម្បីការពារសំណើម និងប្រព័ន្ធ ABS/Booster។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">សម្អាតកង្ហារអាគុយ Hybrid</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">30,000 – 40,000 km</span>
+          </div>
+          <p class="text-xs text-slate-600">សំខាន់បំផុតនៅកម្ពុជា! ដោះបោសធូលីកង្ហារត្រជាក់អាគុយកុំឱ្យឡើងកម្តៅឆាប់ខូចអាគុយ។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">បង្វិលកង់ & សម្ពាធកង់</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">10,000 km / ប្រចាំខែ</span>
+          </div>
+          <p class="text-xs text-slate-600">បង្វិលកង់ឱ្យសឹកស្មើគ្នា និងឆែកសម្ពាធកង់ 2.4 bar រៀងរាល់ខែ។</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900 text-sm">ស្បែកហ្វ្រាំង (Brake Pads)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">ពិនិត្យ 40,000 km</span>
+          </div>
+          <p class="text-xs text-slate-600">Prius ប្រើប្រព័ន្ធ Regen Braking ដូច្នេះស្បែកហ្វ្រាំងប្រើបានយូរជាងឡានធម្មតា។</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-40 px-3 py-2 flex items-center justify-around">
+    <button onclick="switchMainTab('standards')" id="nav-mob-standards" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold transition">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span class="text-[11px] mt-0.5">ស្តង់ដារ & បច្ចេកទេស</span>
+    </button>
+    <div class="w-2"></div>
+    <button onclick="switchMainTab('maintenance')" id="nav-mob-maintenance" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium transition">
+      <i data-lucide="wrench" class="w-5 h-5"></i>
+      <span class="text-[11px] mt-0.5">ការថែទាំ & កំណត់ត្រា</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Add / Edit Maintenance Record                         -->
+  <!-- ============================================================ -->
+  <div id="record-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col fade-in">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <h3 id="modal-title" class="text-base font-bold flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i>
+          បន្ថែមកំណត់ត្រាថែទាំថ្មី
+        </h3>
+        <button onclick="closeRecordModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <form id="record-form" onsubmit="handleSaveRecord(event)" class="p-5 space-y-4 overflow-y-auto text-sm">
+        <input type="hidden" id="rec-id" value="" />
+        
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ប្រភេទសេវាកម្ម / គ្រឿងបន្លាស់ *</label>
+          <select id="rec-category" required onchange="autoSuggestNextKm()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="ប្រេងម៉ាស៊ីន">ប្រេងម៉ាស៊ីន</option>
+            <option value="ប្រេងប្រអប់លេខ (ATF WS)">ប្រេងប្រអប់លេខ (ATF WS)</option>
+            <option value="ទឹកស្អំ (ម៉ាស៊ីន/Inverter)">ទឹកស្អំ (ម៉ាស៊ីន/Inverter)</option>
+            <option value="ប្រេងហ្វ្រាំង">ប្រេងហ្វ្រាំង</option>
+            <option value="តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់">តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់</option>
+            <option value="សំបកកង់/យ៉ាន់">សំបកកង់/យ៉ាន់</option>
+            <option value="អាគុយ (12V/Hybrid)">អាគុយ (12V/Hybrid)</option>
+            <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">កាលបរិច្ឆេទ *</label>
+            <input type="date" id="rec-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ចំណាយ ($ USD)</label>
+            <input type="number" step="0.01" min="0" id="rec-cost" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">គីឡូម៉ែត្រប្តូរ (km) *</label>
+            <input type="number" min="0" id="rec-odo" required oninput="autoSuggestNextKm()" placeholder="ឧ. 185000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ត្រូវប្តូរលើកក្រោយ (km)</label>
+            <input type="number" min="0" id="rec-next-odo" placeholder="ស្វ័យប្រវត្តិ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ឈ្មោះហាង / កំណត់សម្គាល់ (Notes)</label>
+          <textarea id="rec-notes" rows="2" placeholder="ឧ. ម៉ាកប្រេង 5W-30, ប្តូរយ៉ាន់ R17, ឆែក TPMS..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" onclick="closeRecordModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">បោះបង់</button>
+          <button type="submit" id="btn-save-record" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md flex items-center justify-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i> រក្សាទុក
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Update Current Odometer -->
+  <div id="odo-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden fade-in">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i> កែប្រែគីឡូម៉ែត្របច្ចុប្បន្ន</h3>
+        <button onclick="closeOdoModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="handleSaveOdo(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">លេខកុងទ័រ ODO បច្ចុប្បន្ន (km)</label>
+          <input type="number" id="input-current-odo" min="0" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-lg font-bold font-mono" />
+        </div>
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closeOdoModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">បោះបង់</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Delete Confirmation -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4 fade-in text-center">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center">
+        <i data-lucide="trash-2" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900">លុបកំណត់ត្រានេះ?</h3>
+        <p class="text-xs text-slate-500 mt-1">ទិន្នន័យដែលលុបហើយមិនអាចទាញយកមកវិញបានទេ។</p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">បោះបង់</button>
+        <button onclick="confirmDeleteRecord()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold">លុបចោល</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 border border-emerald-500/40">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">រក្សាទុកជោគជ័យ!</span>
+  </div>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Global State
+    let app, auth, db, currentUser = null;
+    let unsubscribeSettings = null;
+    let unsubscribeRecords = null;
+    let records = [];
+    let currentOdometer = 0;
+    let activeFilter = 'all';
+    let deleteTargetId = null;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'prius-2008-manual-app';
+
+    // Category default intervals (km)
+    const INTERVAL_MAP = {
+      'ប្រេងម៉ាស៊ីន': 5000,
+      'ប្រេងប្រអប់លេខ (ATF WS)': 50000,
+      'ទឹកស្អំ (ម៉ាស៊ីន/Inverter)': 80000,
+      'ប្រេងហ្វ្រាំង': 40000,
+      'តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់': 20000,
+      'សំបកកង់/យ៉ាន់': 40000,
+      'អាគុយ (12V/Hybrid)': 0,
+      'ផ្សេងៗ': 0
+    };
+
+    // Initialize Firebase safely
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setSyncStatus('offline', 'គ្មាន Cloud');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Listen for auth state changes (supports Gmail login & switching accounts)
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAuthUI(user);
+          if (user) {
+            setSyncStatus('online', user.isAnonymous ? 'រក្សាទុកបណ្តោះអាសន្ន' : 'Sync លើ Cloud ជោគជ័យ');
+            subscribeToData(user.uid);
+          } else {
+            clearSubscriptions();
+            records = [];
+            currentOdometer = 0;
+            renderDashboard();
+            renderRecords();
+            setSyncStatus('offline', 'មិនទាន់ Log in');
+          }
+        });
+
+        // Rule 3: Authenticate with custom token or anonymously initially if not signed in
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncStatus('offline', 'មានបញ្ហាការតភ្ជាប់');
+      }
+    }
+
+    function updateAuthUI(user) {
+      const signedOutBar = document.getElementById('auth-signed-out');
+      const signedInBar = document.getElementById('auth-signed-in');
+
+      if (user && !user.isAnonymous) {
+        signedOutBar.classList.add('hidden');
+        signedInBar.classList.remove('hidden');
+        document.getElementById('user-name').textContent = user.displayName || 'អ្នកប្រើប្រាស់ Gmail';
+        document.getElementById('user-email').textContent = user.email || '';
+        const photoEl = document.getElementById('user-photo');
+        photoEl.src = user.photoURL || 'https://placehold.co/40x40/10b981/ffffff?text=G';
+      } else {
+        signedOutBar.classList.remove('hidden');
+        signedInBar.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function clearSubscriptions() {
+      if (unsubscribeSettings) {
+        unsubscribeSettings();
+        unsubscribeSettings = null;
+      }
+      if (unsubscribeRecords) {
+        unsubscribeRecords();
+        unsubscribeRecords = null;
+      }
+    }
+
+    window.handleGoogleSignIn = async () => {
+      if (!auth) {
+        showToast('មិនអាចភ្ជាប់ប្រព័ន្ធ Google Login បានទេ', true);
+        return;
+      }
+      const btn = document.getElementById('btn-google-login');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'កំពុងភ្ជាប់ Gmail...';
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await signInWithPopup(auth, provider);
+        showToast('Log in ជាមួយ Gmail ជោគជ័យ! ទិន្នន័យត្រូវបាន Sync');
+      } catch (err) {
+        console.error('Google Sign-In error:', err);
+        if (err.code === 'auth/popup-closed-by-user') {
+          showToast('អ្នកបានបិទផ្ទាំង Log in', true);
+        } else if (err.code === 'auth/unauthorized-domain') {
+          showToast('Domain នេះមិនទាន់អនុញ្ញាតឱ្យប្រើ Google Sign-In ទេ', true);
+        } else {
+          showToast('មិនអាច Log in ជាមួយ Google បានទេ', true);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        lucide.createIcons();
+      }
+    };
+
+    window.handleSignOut = async () => {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        showToast('បានចាកចេញពីគណនី Gmail ហើយ');
+      } catch (err) {
+        console.error('Sign out error:', err);
+        showToast('មានបញ្ហាក្នុងការចាកចេញ', true);
+      }
+    };
+    // Rule 1 & Rule 2: Strict path & simple collection query + client-side sort
+    function subscribeToData(uid) {
+      if (!currentUser) return;
+      clearSubscriptions();
+
+      // Subscribe to user settings (odometer)
+      const settingsRef = doc(db, 'artifacts', appId, 'users', uid, 'settings', 'vehicle');
+      unsubscribeSettings = onSnapshot(settingsRef, (snap) => {
+        if (snap.exists()) {
+          currentOdometer = Number(snap.data().currentOdometer) || 0;
+        } else {
+          currentOdometer = 0;
+        }
+        renderDashboard();
+        renderRecords();
+      }, (err) => {
+        console.error('Settings snapshot error:', err);
+      });
+
+      // Subscribe to maintenance records
+      const colRef = collection(db, 'artifacts', appId, 'users', uid, 'maintenance_records');
+      unsubscribeRecords = onSnapshot(colRef, (snapshot) => {
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          list.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        // Sort client-side by date desc, then odometer desc
+        list.sort((a, b) => {
+          const dateDiff = (b.date || '').localeCompare(a.date || '');
+          if (dateDiff !== 0) return dateDiff;
+          return (Number(b.odometer) || 0) - (Number(a.odometer) || 0);
+        });
+        records = list;
+        renderDashboard();
+        renderRecords();
+      }, (err) => {
+        console.error('Records snapshot error:', err);
+        showToast('មិនអាចទាញទិន្នន័យបានទេ', true);
+      });
+    }
+
+    // Status & Toast helpers
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-text');
+      if (label) label.textContent = text;
+      if (!dot) return;
+      dot.className = 'w-2 h-2 rounded-full ';
+      if (state === 'online') {
+        dot.className += 'bg-emerald-400';
+      } else if (state === 'saving') {
+        dot.className += 'bg-amber-400 animate-pulse';
+      } else {
+        dot.className += 'bg-slate-400';
+      }
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.className = `fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 border ${isError ? 'border-red-500/60' : 'border-emerald-500/40'}`;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    // Dashboard & Records Rendering
+    function renderDashboard() {
+      const odoEl = document.getElementById('dash-odo');
+      if (odoEl) odoEl.textContent = (currentOdometer || 0).toLocaleString();
+
+      const totalSpent = records.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+      const totalEl = document.getElementById('dash-total-spent');
+      if (totalEl) totalEl.textContent = totalSpent.toFixed(2);
+
+      const lastOil = records.find(r => r.category === 'ប្រេងម៉ាស៊ីន');
+      const lastOilEl = document.getElementById('dash-last-oil');
+      const lastOilUnit = document.getElementById('dash-last-oil-unit');
+      const nextOilEl = document.getElementById('dash-next-oil');
+      const nextOilSub = document.getElementById('dash-next-oil-sub');
+      const badgeEl = document.getElementById('dash-oil-badge');
+
+      if (lastOil) {
+        if (lastOilEl) lastOilEl.textContent = (Number(lastOil.odometer) || 0).toLocaleString();
+        if (lastOilUnit) lastOilUnit.textContent = 'km';
+        const nextOdo = Number(lastOil.nextOdometer) || (Number(lastOil.odometer) + 5000);
+        if (nextOilEl) nextOilEl.textContent = nextOdo.toLocaleString();
+        const remaining = nextOdo - (currentOdometer || 0);
+        if (nextOilSub) nextOilSub.textContent = 'km';
+        if (badgeEl) {
+          if (currentOdometer > 0 && remaining <= 0) {
+            badgeEl.textContent = 'ដល់ពេលហើយ!';
+            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700';
+          } else if (currentOdometer > 0 && remaining <= 500) {
+            badgeEl.textContent = `សល់ ${remaining} km`;
+            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+          } else {
+            badgeEl.textContent = 'ធម្មតា';
+            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+          }
+        }
+      } else {
+        if (lastOilEl) lastOilEl.textContent = '—';
+        if (lastOilUnit) lastOilUnit.textContent = '';
+        if (nextOilEl) nextOilEl.textContent = '—';
+        if (nextOilSub) nextOilSub.textContent = '';
+        if (badgeEl) {
+          badgeEl.textContent = 'មិនទាន់មាន';
+          badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+        }
+      }
+    }
+
+    function renderRecords() {
+      const container = document.getElementById('records-list');
+      if (!container) return;
+      const filtered = activeFilter === 'all' ? records : records.filter(r => r.category === activeFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            មិនទាន់មានកំណត់ត្រាថែទាំទេ។ ចុច <strong>«បន្ថែមកំណត់ត្រាថ្មី»</strong> ដើម្បីចាប់ផ្តើម!
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-emerald-300 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-slate-900 text-sm">${r.category}</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${r.date || ''}</span>
+              ${Number(r.cost) > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">$${Number(r.cost).toFixed(2)}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-600 flex items-center gap-3 flex-wrap">
+              <span><strong class="text-slate-800 font-mono">${(Number(r.odometer) || 0).toLocaleString()} km</strong></span>
+              ${Number(r.nextOdometer) > 0 ? `<span class="text-emerald-700">ប្តូរលើកក្រោយ៖ <strong class="font-mono">${Number(r.nextOdometer).toLocaleString()} km</strong></span>` : ''}
+            </div>
+            ${r.notes ? `<p class="text-xs text-slate-500 mt-1">${r.notes}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="window.editRecord('${r.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> កែ
+            </button>
+            <button onclick="window.askDeleteRecord('${r.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> លុប
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Navigation Tabs (exposed on window for inline onclick handlers)
+    window.switchMainTab = (tab) => {
+      const secStandards = document.getElementById('section-standards');
+      const secMaint = document.getElementById('section-maintenance');
+      const deskStd = document.getElementById('nav-desk-standards');
+      const deskMnt = document.getElementById('nav-desk-maintenance');
+      const mobStd = document.getElementById('nav-mob-standards');
+      const mobMnt = document.getElementById('nav-mob-maintenance');
+
+      if (tab === 'standards') {
+        secStandards.classList.remove('hidden');
+        secMaint.classList.add('hidden');
+        deskStd.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-emerald-600 text-white shadow';
+        deskMnt.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:text-white';
+        mobStd.className = 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold transition';
+        mobMnt.className = 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium transition';
+      } else {
+        secStandards.classList.add('hidden');
+        secMaint.classList.remove('hidden');
+        deskMnt.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-emerald-600 text-white shadow';
+        deskStd.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:text-white';
+        mobMnt.className = 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold transition';
+        mobStd.className = 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium transition';
+      }
+      lucide.createIcons();
+    };
+
+    window.switchSubTab = (sub) => {
+      ['specs', 'manual', 'seasons'].forEach(key => {
+        const panel = document.getElementById(`panel-${key}`);
+        const btn = document.getElementById(`sub-${key}`);
+        if (key === sub) {
+          panel.classList.remove('hidden');
+          btn.className = 'sub-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'sub-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2';
+        }
+      });
+      lucide.createIcons();
+    };
+
+    window.switchMaintSub = (sub) => {
+      ['logbook', 'schedule'].forEach(key => {
+        const panel = document.getElementById(`mpanel-${key}`);
+        const btn = document.getElementById(`msub-${key}`);
+        if (key === sub) {
+          panel.classList.remove('hidden');
+          btn.className = 'msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2';
+        }
+      });
+      lucide.createIcons();
+    };
+
+    window.setFilter = (cat) => {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white';
+        } else {
+          btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200';
+        }
+      });
+      renderRecords();
+    };
+
+    window.openRecordModal = () => {
+      document.getElementById('rec-id').value = '';
+      document.getElementById('modal-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i> បន្ថែមកំណត់ត្រាថែទាំថ្មី`;
+      document.getElementById('rec-category').value = 'ប្រេងម៉ាស៊ីន';
+      document.getElementById('rec-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('rec-odo').value = currentOdometer > 0 ? currentOdometer : '';
+      document.getElementById('rec-cost').value = '';
+      document.getElementById('rec-notes').value = '';
+      window.autoSuggestNextKm();
+      document.getElementById('record-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeRecordModal = () => {
+      document.getElementById('record-modal').classList.add('hidden');
+    };
+
+    window.autoSuggestNextKm = () => {
+      const cat = document.getElementById('rec-category').value;
+      const odoVal = Number(document.getElementById('rec-odo').value) || 0;
+      const interval = INTERVAL_MAP[cat] || 0;
+      if (odoVal > 0 && interval > 0) {
+        document.getElementById('rec-next-odo').value = odoVal + interval;
+      } else if (interval === 0) {
+        document.getElementById('rec-next-odo').value = '';
+      }
+    };
+
+    window.editRecord = (id) => {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      document.getElementById('rec-id').value = r.id;
+      document.getElementById('modal-title').innerHTML = `<i data-lucide="edit-2" class="w-5 h-5 text-emerald-400"></i> កែប្រែកំណត់ត្រា`;
+      document.getElementById('rec-category').value = r.category;
+      document.getElementById('rec-date').value = r.date || '';
+      document.getElementById('rec-odo').value = r.odometer || '';
+      document.getElementById('rec-next-odo').value = r.nextOdometer || '';
+      document.getElementById('rec-cost').value = r.cost || '';
+      document.getElementById('rec-notes').value = r.notes || '';
+      document.getElementById('record-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.handleSaveRecord = async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('មិនទាន់ភ្ជាប់ Cloud ទេ', true);
+        return;
+      }
+      const id = document.getElementById('rec-id').value;
+      const payload = {
+        category: document.getElementById('rec-category').value,
+        date: document.getElementById('rec-date').value,
+        odometer: Number(document.getElementById('rec-odo').value) || 0,
+        nextOdometer: Number(document.getElementById('rec-next-odo').value) || 0,
+        cost: Number(document.getElementById('rec-cost').value) || 0,
+        notes: document.getElementById('rec-notes').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      setSyncStatus('saving', 'កំពុងរក្សាទុក...');
+      try {
+        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'maintenance_records');
+        if (id) {
+          await updateDoc(doc(colRef, id), payload);
+          showToast('កែប្រែជោគជ័យ!');
+        } else {
+          await addDoc(colRef, payload);
+          showToast('រក្សាទុកកំណត់ត្រាថ្មីជោគជ័យ!');
+        }
+        // Auto-update current odometer if record odo is higher
+        if (payload.odometer > currentOdometer) {
+          const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'vehicle');
+          await setDoc(settingsRef, { currentOdometer: payload.odometer }, { merge: true });
+        }
+        window.closeRecordModal();
+        setSyncStatus('online', 'រក្សាទុកស្វ័យប្រវត្តិ');
+      } catch (err) {
+        console.error('Save record error:', err);
+        setSyncStatus('offline', 'បរាជ័យ');
+        showToast('មានបញ្ហាក្នុងការរក្សាទុក', true);
+      }
+    };
+
+    window.openOdoModal = () => {
+      document.getElementById('input-current-odo').value = currentOdometer || '';
+      document.getElementById('odo-modal').classList.remove('hidden');
+    };
+    window.closeOdoModal = () => {
+      document.getElementById('odo-modal').classList.add('hidden');
+    };
+    window.handleSaveOdo = async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const newOdo = Number(document.getElementById('input-current-odo').value) || 0;
+      setSyncStatus('saving', 'កំពុងរក្សាទុក...');
+      try {
+        const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'vehicle');
+        await setDoc(settingsRef, { currentOdometer: newOdo }, { merge: true });
+        window.closeOdoModal();
+        setSyncStatus('online', 'រក្សាទុកស្វ័យប្រវត្តិ');
+        showToast('បានកែប្រែគីឡូម៉ែត្របច្ចុប្បន្ន!');
+      } catch (err) {
+        console.error(err);
+        showToast('មានបញ្ហាក្នុងការរក្សាទុក', true);
+      }
+    };
+
+    window.askDeleteRecord = (id) => {
+      deleteTargetId = id;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    };
+    window.closeConfirmModal = () => {
+      deleteTargetId = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+    };
+    window.confirmDeleteRecord = async () => {
+      if (!currentUser || !deleteTargetId) return;
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'maintenance_records', deleteTargetId);
+        await deleteDoc(docRef);
+        window.closeConfirmModal();
+        showToast('បានលុបកំណត់ត្រា!');
+      } catch (err) {
+        console.error(err);
+        showToast('មិនអាចលុបបានទេ', true);
+      }
+    };
+
+    // Boot
+    lucide.createIcons();
+    initFirebase();
+  </script>
+</body>
+</html>
