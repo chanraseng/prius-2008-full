@@ -851,11 +851,18 @@
     // Initialize Firebase safely
     async function initFirebase() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          setSyncStatus('offline', 'គ្មាន Cloud');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const defaultFirebaseConfig = {
+          apiKey: "AIzaSyAapWhReASnD0h9MktBewUPdG9yyyd425U",
+          authDomain: "prius-2008-full.firebaseapp.com",
+          projectId: "prius-2008-full",
+          storageBucket: "prius-2008-full.firebasestorage.app",
+          messagingSenderId: "772535845513",
+          appId: "1:772535845513:web:22d40cdad9c28edd177c58",
+          measurementId: "G-ZY1BQH1XVV"
+        };
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : defaultFirebaseConfig;
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
