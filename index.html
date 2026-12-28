@@ -589,12 +589,16 @@
 
       <!-- Maintenance Sub-tabs -->
       <div class="flex items-center justify-between gap-3 flex-wrap">
-        <div class="flex items-center gap-2">
-          <button onclick="switchMaintSub('logbook')" id="msub-logbook" class="msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+          <button onclick="switchMaintSub('logbook')" id="msub-logbook" class="msub-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2">
             <i data-lucide="clipboard-list" class="w-4 h-4 text-emerald-400"></i>
             កំណត់ត្រាថែទាំ (Save)
           </button>
-          <button onclick="switchMaintSub('schedule')" id="msub-schedule" class="msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+          <button onclick="switchMaintSub('legal')" id="msub-legal" class="msub-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            ពន្ធផ្លូវ & ឆៀក
+          </button>
+          <button onclick="switchMaintSub('schedule')" id="msub-schedule" class="msub-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
             <i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-600"></i>
             កាលវិភាគស្តង់ដារ
           </button>
@@ -621,11 +625,115 @@
           <button onclick="setFilter('ផ្សេងៗ')" data-cat="ផ្សេងៗ" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ផ្សេងៗ</button>
         </div>
 
-        <!-- Records Container -->
-        <div id="records-list" class="space-y-3">
-          <!-- Dynamically populated -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-            កំពុងផ្ទុកទិន្នន័យ...
+      <!-- Legal & Compliance Panel (Road Tax & Technical Inspection / ឆៀក) -->
+      <div id="mpanel-legal" class="hidden space-y-4 fade-in">
+        <!-- Vehicle Info Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 px-5 py-3.5 flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="badge-check" class="w-5 h-5 text-emerald-400"></i>
+              ព័ត៌មានរថយន្ត (ភ្នំពេញ 2CB-8427)
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">មានសុពលភាព</span>
+          </div>
+          <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500">ផ្លាកលេខ</div>
+              <div class="font-bold text-slate-900 text-sm mt-0.5">ភ្នំពេញ 2CB-8427</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500">ម៉ាក / ប្រភេទ</div>
+              <div class="font-bold text-slate-900 text-sm mt-0.5">Toyota Prius (គ្រួសារ)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500">ឆ្នាំផលិត / ពណ៌</div>
+              <div class="font-bold text-slate-900 text-sm mt-0.5">2008 • ប្រផេះ</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500">ទំហំស៊ីឡាំង / ចង្កូត</div>
+              <div class="font-bold text-slate-900 text-sm mt-0.5">1500 cc • ឆ្វេង (4 ស៊ីឡាំង)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Road Tax & Inspection Grid -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Road Tax Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="receipt" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">ពន្ធផ្លូវ (Road Tax)</h4>
+                  <p class="text-[11px] text-slate-500">រថយន្តទេសចរណ៍ 2008 • 1500 cc</p>
+                </div>
+              </div>
+              <button onclick="openLegalModal('tax')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1">
+                <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> កែប្រែ
+              </button>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+              <div class="text-xs text-emerald-800 font-medium">ប្រាក់ពន្ធត្រូវបង់ប្រចាំឆ្នាំ</div>
+              <div class="text-2xl font-bold text-emerald-700 font-mono mt-1"><span id="legal-tax-amount">80,000</span> ៛</div>
+              <div class="text-[11px] text-slate-600 mt-1">ស្ថានភាព៖ <span id="legal-tax-badge" class="font-bold text-emerald-700">បានបង់រួចរាល់</span></div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">ឆ្នាំបង់ពន្ធចុងក្រោយ៖</span>
+                <span id="legal-tax-year" class="font-bold text-slate-900 font-mono">2026</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">ថ្ងៃបង់ពន្ធចុងក្រោយ៖</span>
+                <span id="legal-tax-paid-date" class="font-bold text-slate-900 font-mono">—</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span class="text-slate-500">ផុតកំណត់បង់ពន្ធបន្ទាប់៖</span>
+                <span id="legal-tax-due-date" class="font-bold text-amber-700 font-mono">2026-11-30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Inspection (ឆៀក) Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">ត្រួតពិនិត្យបច្ចេកទេស (ឆៀក)</h4>
+                  <p class="text-[11px] text-slate-500">វិញ្ញាបនបត្រត្រួតពិនិត្យយានជំនិះ</p>
+                </div>
+              </div>
+              <button onclick="openLegalModal('insp')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1">
+                <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> កែប្រែ
+              </button>
+            </div>
+
+            <div id="insp-status-box" class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+              <div class="text-xs text-blue-800 font-medium">សុពលភាពវិញ្ញាបនបត្រឆៀក</div>
+              <div id="legal-insp-countdown" class="text-2xl font-bold text-blue-700 font-mono mt-1">កំពុងគណនា...</div>
+              <div id="legal-insp-status-text" class="text-[11px] text-blue-700 font-bold mt-1">មានសុពលភាព</div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">ថ្ងៃត្រួតពិនិត្យ៖</span>
+                <span id="legal-insp-date" class="font-bold text-slate-900 font-mono">24-01-2026</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">ថ្ងៃផុតកំណត់៖</span>
+                <span id="legal-insp-expiry" class="font-bold text-emerald-700 font-mono">24-01-2028</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span class="text-slate-500">សមតុល្យផ្លូវល្បឿនលឿន / ទម្ងន់៖</span>
+                <span class="font-bold text-slate-900 font-mono">0.00 $ • 1,500 គក</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -689,108 +797,68 @@
           <p class="text-xs text-slate-600">Prius ប្រើប្រព័ន្ធ Regen Braking ដូច្នេះស្បែកហ្វ្រាំងប្រើបានយូរជាងឡានធម្មតា។</p>
         </div>
       </div>
-
     </section>
 
   </main>
 
   <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-40 px-3 py-2 flex items-center justify-around">
-    <button onclick="switchMainTab('standards')" id="nav-mob-standards" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold transition">
-      <i data-lucide="book-open" class="w-5 h-5"></i>
-      <span class="text-[11px] mt-0.5">ស្តង់ដារ & បច្ចេកទេស</span>
-    </button>
-    <div class="w-2"></div>
-    <button onclick="switchMainTab('maintenance')" id="nav-mob-maintenance" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium transition">
-      <i data-lucide="wrench" class="w-5 h-5"></i>
-      <span class="text-[11px] mt-0.5">ការថែទាំ & កំណត់ត្រា</span>
-    </button>
-  </nav>
-
-  <!-- ============================================================ -->
-  <!-- MODAL: Add / Edit Maintenance Record                         -->
-  <!-- ============================================================ -->
-  <div id="record-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col fade-in">
-      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
-        <h3 id="modal-title" class="text-base font-bold flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i>
-          បន្ថែមកំណត់ត្រាថែទាំថ្មី
-        </h3>
-        <button onclick="closeRecordModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      
-      <form id="record-form" onsubmit="handleSaveRecord(event)" class="p-5 space-y-4 overflow-y-auto text-sm">
-        <input type="hidden" id="rec-id" value="" />
-        
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ប្រភេទសេវាកម្ម / គ្រឿងបន្លាស់ *</label>
-          <select id="rec-category" required onchange="autoSuggestNextKm()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <option value="ប្រេងម៉ាស៊ីន">ប្រេងម៉ាស៊ីន</option>
-            <option value="ប្រេងប្រអប់លេខ (ATF WS)">ប្រេងប្រអប់លេខ (ATF WS)</option>
-            <option value="ទឹកស្អំ (ម៉ាស៊ីន/Inverter)">ទឹកស្អំ (ម៉ាស៊ីន/Inverter)</option>
-            <option value="ប្រេងហ្វ្រាំង">ប្រេងហ្វ្រាំង</option>
-            <option value="តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់">តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់</option>
-            <option value="សំបកកង់/យ៉ាន់">សំបកកង់/យ៉ាន់</option>
-            <option value="អាគុយ (12V/Hybrid)">អាគុយ (12V/Hybrid)</option>
-            <option value="ផ្សេងៗ">ផ្សេងៗ</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">កាលបរិច្ឆេទ *</label>
-            <input type="date" id="rec-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ចំណាយ ($ USD)</label>
-            <input type="number" step="0.01" min="0" id="rec-cost" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">គីឡូម៉ែត្រប្តូរ (km) *</label>
-            <input type="number" min="0" id="rec-odo" required oninput="autoSuggestNextKm()" placeholder="ឧ. 185000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ត្រូវប្តូរលើកក្រោយ (km)</label>
-            <input type="number" min="0" id="rec-next-odo" placeholder="ស្វ័យប្រវត្តិ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ឈ្មោះហាង / កំណត់សម្គាល់ (Notes)</label>
-          <textarea id="rec-notes" rows="2" placeholder="ឧ. ម៉ាកប្រេង 5W-30, ប្តូរយ៉ាន់ R17, ឆែក TPMS..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-        </div>
-
-        <div class="flex items-center gap-3 pt-2">
-          <button type="button" onclick="closeRecordModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">បោះបង់</button>
-          <button type="submit" id="btn-save-record" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md flex items-center justify-center gap-2">
-            <i data-lucide="save" class="w-4 h-4"></i> រក្សាទុក
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Update Current Odometer -->
-  <div id="odo-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden fade-in">
+  <!-- MODAL: Edit Legal Info (Road Tax / Inspection) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden fade-in">
       <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
-        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i> កែប្រែគីឡូម៉ែត្របច្ចុប្បន្ន</h3>
-        <button onclick="closeOdoModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <h3 id="legal-modal-title" class="text-sm font-bold flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          កែប្រែព័ត៌មានពន្ធផ្លូវ / ឆៀក
+        </h3>
+        <button onclick="closeLegalModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <form onsubmit="handleSaveOdo(event)" class="p-5 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">លេខកុងទ័រ ODO បច្ចុប្បន្ន (km)</label>
-          <input type="number" id="input-current-odo" min="0" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-lg font-bold font-mono" />
+      <form onsubmit="handleSaveLegal(event)" class="p-5 space-y-4 text-sm">
+        <input type="hidden" id="legal-edit-type" value="tax" />
+
+        <div id="legal-fields-tax" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ប្រាក់ពន្ធផ្លូវត្រូវបង់ (រៀល)</label>
+            <input type="number" id="in-tax-amount" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" value="80000" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ឆ្នាំបង់ពន្ធ</label>
+              <input type="number" id="in-tax-year" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" value="2026" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ស្ថានភាព</label>
+              <select id="in-tax-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50">
+                <option value="បានបង់រួចរាល់">បានបង់រួចរាល់</option>
+                <option value="មិនទាន់បង់">មិនទាន់បង់</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ថ្ងៃបង់ចុងក្រោយ</label>
+              <input type="date" id="in-tax-paid-date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ផុតកំណត់បង់បន្ទាប់</label>
+              <input type="date" id="in-tax-due-date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" />
+            </div>
+          </div>
         </div>
-        <div class="flex gap-2.5">
-          <button type="button" onclick="closeOdoModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">បោះបង់</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">រក្សាទុក</button>
+
+        <div id="legal-fields-insp" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ថ្ងៃត្រួតពិនិត្យបច្ចេកទេស (ឆៀក)</label>
+            <input type="date" id="in-insp-date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ថ្ងៃផុតកំណត់វិញ្ញាបនបត្រ</label>
+            <input type="date" id="in-insp-expiry" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" />
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeLegalModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold">បោះបង់</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">រក្សាទុក</button>
         </div>
       </form>
     </div>
@@ -831,6 +899,15 @@
     let unsubscribeRecords = null;
     let records = [];
     let currentOdometer = 0;
+    let legalData = {
+      taxAmount: 80000,
+      taxYear: 2026,
+      taxStatus: 'បានបង់រួចរាល់',
+      taxPaidDate: '',
+      taxDueDate: '2026-11-30',
+      inspDate: '2026-01-24',
+      inspExpiry: '2028-01-24'
+    };
     let activeFilter = 'all';
     let deleteTargetId = null;
 
@@ -966,21 +1043,24 @@
         showToast('មានបញ្ហាក្នុងការចាកចេញ', true);
       }
     };
-    // Rule 1 & Rule 2: Strict path & simple collection query + client-side sort
-    function subscribeToData(uid) {
-      if (!currentUser) return;
-      clearSubscriptions();
 
-      // Subscribe to user settings (odometer)
+    function subscribeToData(uid) {
+      clearSubscriptions();
+      // Subscribe to user settings (odometer & legal compliance)
       const settingsRef = doc(db, 'artifacts', appId, 'users', uid, 'settings', 'vehicle');
       unsubscribeSettings = onSnapshot(settingsRef, (snap) => {
         if (snap.exists()) {
-          currentOdometer = Number(snap.data().currentOdometer) || 0;
+          const data = snap.data();
+          currentOdometer = Number(data.currentOdometer) || 0;
+          if (data.legal) {
+            legalData = { ...legalData, ...data.legal };
+          }
         } else {
           currentOdometer = 0;
         }
         renderDashboard();
         renderRecords();
+        renderLegal();
       }, (err) => {
         console.error('Settings snapshot error:', err);
       });
@@ -1025,60 +1105,73 @@
 
     function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-msg');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = message;
-      toast.className = `fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 border ${isError ? 'border-red-500/60' : 'border-emerald-500/40'}`;
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.className = `fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-xl flex items-center gap-2 border ${
+        isError ? 'bg-red-900 border-red-500/40' : 'bg-slate-900 border-emerald-500/40'
+      }`;
       toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
+      setTimeout(() => {
         toast.classList.add('hidden');
       }, 3000);
     }
 
-    // Dashboard & Records Rendering
-    function renderDashboard() {
-      const odoEl = document.getElementById('dash-odo');
-      if (odoEl) odoEl.textContent = (currentOdometer || 0).toLocaleString();
+    function formatDateDMY(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
 
-      const totalSpent = records.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
-      const totalEl = document.getElementById('dash-total-spent');
-      if (totalEl) totalEl.textContent = totalSpent.toFixed(2);
+    function renderLegal() {
+      const taxAmtEl = document.getElementById('legal-tax-amount');
+      if (taxAmtEl) taxAmtEl.textContent = (Number(legalData.taxAmount) || 80000).toLocaleString();
+      const taxYearEl = document.getElementById('legal-tax-year');
+      if (taxYearEl) taxYearEl.textContent = legalData.taxYear || '2026';
+      const taxBadgeEl = document.getElementById('legal-tax-badge');
+      if (taxBadgeEl) {
+        taxBadgeEl.textContent = legalData.taxStatus || 'បានបង់រួចរាល់';
+        taxBadgeEl.className = legalData.taxStatus === 'បានបង់រួចរាល់'
+          ? 'font-bold text-emerald-700'
+          : 'font-bold text-red-600';
+      }
+      const taxPaidEl = document.getElementById('legal-tax-paid-date');
+      if (taxPaidEl) taxPaidEl.textContent = formatDateDMY(legalData.taxPaidDate);
+      const taxDueEl = document.getElementById('legal-tax-due-date');
+      if (taxDueEl) taxDueEl.textContent = formatDateDMY(legalData.taxDueDate);
 
-      const lastOil = records.find(r => r.category === 'ប្រេងម៉ាស៊ីន');
-      const lastOilEl = document.getElementById('dash-last-oil');
-      const lastOilUnit = document.getElementById('dash-last-oil-unit');
-      const nextOilEl = document.getElementById('dash-next-oil');
-      const nextOilSub = document.getElementById('dash-next-oil-sub');
-      const badgeEl = document.getElementById('dash-oil-badge');
+      const inspDateEl = document.getElementById('legal-insp-date');
+      if (inspDateEl) inspDateEl.textContent = formatDateDMY(legalData.inspDate);
+      const inspExpEl = document.getElementById('legal-insp-expiry');
+      if (inspExpEl) inspExpEl.textContent = formatDateDMY(legalData.inspExpiry);
 
-      if (lastOil) {
-        if (lastOilEl) lastOilEl.textContent = (Number(lastOil.odometer) || 0).toLocaleString();
-        if (lastOilUnit) lastOilUnit.textContent = 'km';
-        const nextOdo = Number(lastOil.nextOdometer) || (Number(lastOil.odometer) + 5000);
-        if (nextOilEl) nextOilEl.textContent = nextOdo.toLocaleString();
-        const remaining = nextOdo - (currentOdometer || 0);
-        if (nextOilSub) nextOilSub.textContent = 'km';
-        if (badgeEl) {
-          if (currentOdometer > 0 && remaining <= 0) {
-            badgeEl.textContent = 'ដល់ពេលហើយ!';
-            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700';
-          } else if (currentOdometer > 0 && remaining <= 500) {
-            badgeEl.textContent = `សល់ ${remaining} km`;
-            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
-          } else {
-            badgeEl.textContent = 'ធម្មតា';
-            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
-          }
-        }
-      } else {
-        if (lastOilEl) lastOilEl.textContent = '—';
-        if (lastOilUnit) lastOilUnit.textContent = '';
-        if (nextOilEl) nextOilEl.textContent = '—';
-        if (nextOilSub) nextOilSub.textContent = '';
-        if (badgeEl) {
-          badgeEl.textContent = 'មិនទាន់មាន';
-          badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+      const countdownEl = document.getElementById('legal-insp-countdown');
+      const statusTextEl = document.getElementById('legal-insp-status-text');
+      const statusBox = document.getElementById('insp-status-box');
+      if (legalData.inspExpiry && countdownEl && statusTextEl && statusBox) {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        const exp = new Date(legalData.inspExpiry + 'T00:00:00');
+        const diffDays = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
+        if (diffDays < 0) {
+          countdownEl.textContent = `ហួសកំណត់ ${Math.abs(diffDays)} ថ្ងៃ`;
+          countdownEl.className = 'text-2xl font-bold text-red-700 font-mono mt-1';
+          statusTextEl.textContent = 'សូមប្រញាប់ទៅឆៀកឡើងវិញ!';
+          statusTextEl.className = 'text-[11px] text-red-700 font-bold mt-1';
+          statusBox.className = 'bg-red-50 border border-red-200 rounded-xl p-4 text-center';
+        } else if (diffDays <= 60) {
+          countdownEl.textContent = `សល់ ${diffDays} ថ្ងៃ`;
+          countdownEl.className = 'text-2xl font-bold text-amber-700 font-mono mt-1';
+          statusTextEl.textContent = 'ជិតដល់ថ្ងៃផុតកំណត់ឆៀកហើយ';
+          statusTextEl.className = 'text-[11px] text-amber-700 font-bold mt-1';
+          statusBox.className = 'bg-amber-50 border border-amber-200 rounded-xl p-4 text-center';
+        } else {
+          countdownEl.textContent = `សល់ ${diffDays} ថ្ងៃ`;
+          countdownEl.className = 'text-2xl font-bold text-blue-700 font-mono mt-1';
+          statusTextEl.textContent = 'មានសុពលភាព';
+          statusTextEl.className = 'text-[11px] text-blue-700 font-bold mt-1';
+          statusBox.className = 'bg-blue-50 border border-blue-200 rounded-xl p-4 text-center';
         }
       }
     }
@@ -1166,134 +1259,78 @@
     };
 
     window.switchMaintSub = (sub) => {
-      ['logbook', 'schedule'].forEach(key => {
+      ['logbook', 'legal', 'schedule'].forEach(key => {
         const panel = document.getElementById(`mpanel-${key}`);
         const btn = document.getElementById(`msub-${key}`);
         if (key === sub) {
           panel.classList.remove('hidden');
-          btn.className = 'msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2';
+          btn.className = 'msub-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm flex items-center gap-2';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'msub-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2';
+          btn.className = 'msub-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 flex items-center gap-2';
         }
       });
+      if (sub === 'legal') renderLegal();
       lucide.createIcons();
     };
 
-    window.setFilter = (cat) => {
-      activeFilter = cat;
-      document.querySelectorAll('.filter-chip').forEach(btn => {
-        if (btn.getAttribute('data-cat') === cat) {
-          btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white';
-        } else {
-          btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200';
-        }
-      });
-      renderRecords();
-    };
-
-    window.openRecordModal = () => {
-      document.getElementById('rec-id').value = '';
-      document.getElementById('modal-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i> បន្ថែមកំណត់ត្រាថែទាំថ្មី`;
-      document.getElementById('rec-category').value = 'ប្រេងម៉ាស៊ីន';
-      document.getElementById('rec-date').value = new Date().toISOString().split('T')[0];
-      document.getElementById('rec-odo').value = currentOdometer > 0 ? currentOdometer : '';
-      document.getElementById('rec-cost').value = '';
-      document.getElementById('rec-notes').value = '';
-      window.autoSuggestNextKm();
-      document.getElementById('record-modal').classList.remove('hidden');
-      lucide.createIcons();
-    };
-
-    window.closeRecordModal = () => {
-      document.getElementById('record-modal').classList.add('hidden');
-    };
-
-    window.autoSuggestNextKm = () => {
-      const cat = document.getElementById('rec-category').value;
-      const odoVal = Number(document.getElementById('rec-odo').value) || 0;
-      const interval = INTERVAL_MAP[cat] || 0;
-      if (odoVal > 0 && interval > 0) {
-        document.getElementById('rec-next-odo').value = odoVal + interval;
-      } else if (interval === 0) {
-        document.getElementById('rec-next-odo').value = '';
+    window.openLegalModal = (type) => {
+      document.getElementById('legal-edit-type').value = type;
+      const taxFields = document.getElementById('legal-fields-tax');
+      const inspFields = document.getElementById('legal-fields-insp');
+      const titleEl = document.getElementById('legal-modal-title');
+      if (type === 'tax') {
+        taxFields.classList.remove('hidden');
+        inspFields.classList.add('hidden');
+        titleEl.innerHTML = `<i data-lucide="receipt" class="w-4 h-4 text-emerald-400"></i> កែប្រែព័ត៌មានពន្ធផ្លូវ`;
+        document.getElementById('in-tax-amount').value = legalData.taxAmount || 80000;
+        document.getElementById('in-tax-year').value = legalData.taxYear || 2026;
+        document.getElementById('in-tax-status').value = legalData.taxStatus || 'បានបង់រួចរាល់';
+        document.getElementById('in-tax-paid-date').value = legalData.taxPaidDate || '';
+        document.getElementById('in-tax-due-date').value = legalData.taxDueDate || '2026-11-30';
+      } else {
+        taxFields.classList.add('hidden');
+        inspFields.classList.remove('hidden');
+        titleEl.innerHTML = `<i data-lucide="file-check-2" class="w-4 h-4 text-emerald-400"></i> កែប្រែថ្ងៃត្រួតពិនិត្យបច្ចេកទេស (ឆៀក)`;
+        document.getElementById('in-insp-date').value = legalData.inspDate || '2026-01-24';
+        document.getElementById('in-insp-expiry').value = legalData.inspExpiry || '2028-01-24';
       }
-    };
-
-    window.editRecord = (id) => {
-      const r = records.find(item => item.id === id);
-      if (!r) return;
-      document.getElementById('rec-id').value = r.id;
-      document.getElementById('modal-title').innerHTML = `<i data-lucide="edit-2" class="w-5 h-5 text-emerald-400"></i> កែប្រែកំណត់ត្រា`;
-      document.getElementById('rec-category').value = r.category;
-      document.getElementById('rec-date').value = r.date || '';
-      document.getElementById('rec-odo').value = r.odometer || '';
-      document.getElementById('rec-next-odo').value = r.nextOdometer || '';
-      document.getElementById('rec-cost').value = r.cost || '';
-      document.getElementById('rec-notes').value = r.notes || '';
-      document.getElementById('record-modal').classList.remove('hidden');
+      document.getElementById('legal-modal').classList.remove('hidden');
       lucide.createIcons();
     };
 
-    window.handleSaveRecord = async (e) => {
+    window.closeLegalModal = () => {
+      document.getElementById('legal-modal').classList.add('hidden');
+    };
+
+    window.handleSaveLegal = async (e) => {
       e.preventDefault();
       if (!currentUser) {
         showToast('មិនទាន់ភ្ជាប់ Cloud ទេ', true);
         return;
       }
-      const id = document.getElementById('rec-id').value;
-      const payload = {
-        category: document.getElementById('rec-category').value,
-        date: document.getElementById('rec-date').value,
-        odometer: Number(document.getElementById('rec-odo').value) || 0,
-        nextOdometer: Number(document.getElementById('rec-next-odo').value) || 0,
-        cost: Number(document.getElementById('rec-cost').value) || 0,
-        notes: document.getElementById('rec-notes').value.trim(),
-        updatedAt: new Date().toISOString()
-      };
-
-      setSyncStatus('saving', 'កំពុងរក្សាទុក...');
-      try {
-        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'maintenance_records');
-        if (id) {
-          await updateDoc(doc(colRef, id), payload);
-          showToast('កែប្រែជោគជ័យ!');
-        } else {
-          await addDoc(colRef, payload);
-          showToast('រក្សាទុកកំណត់ត្រាថ្មីជោគជ័យ!');
-        }
-        // Auto-update current odometer if record odo is higher
-        if (payload.odometer > currentOdometer) {
-          const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'vehicle');
-          await setDoc(settingsRef, { currentOdometer: payload.odometer }, { merge: true });
-        }
-        window.closeRecordModal();
-        setSyncStatus('online', 'រក្សាទុកស្វ័យប្រវត្តិ');
-      } catch (err) {
-        console.error('Save record error:', err);
-        setSyncStatus('offline', 'បរាជ័យ');
-        showToast('មានបញ្ហាក្នុងការរក្សាទុក', true);
+      const type = document.getElementById('legal-edit-type').value;
+      const updatedLegal = { ...legalData };
+      if (type === 'tax') {
+        updatedLegal.taxAmount = Number(document.getElementById('in-tax-amount').value) || 80000;
+        updatedLegal.taxYear = Number(document.getElementById('in-tax-year').value) || 2026;
+        updatedLegal.taxStatus = document.getElementById('in-tax-status').value;
+        updatedLegal.taxPaidDate = document.getElementById('in-tax-paid-date').value;
+        updatedLegal.taxDueDate = document.getElementById('in-tax-due-date').value;
+      } else {
+        updatedLegal.inspDate = document.getElementById('in-insp-date').value;
+        updatedLegal.inspExpiry = document.getElementById('in-insp-expiry').value;
       }
-    };
 
-    window.openOdoModal = () => {
-      document.getElementById('input-current-odo').value = currentOdometer || '';
-      document.getElementById('odo-modal').classList.remove('hidden');
-    };
-    window.closeOdoModal = () => {
-      document.getElementById('odo-modal').classList.add('hidden');
-    };
-    window.handleSaveOdo = async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const newOdo = Number(document.getElementById('input-current-odo').value) || 0;
       setSyncStatus('saving', 'កំពុងរក្សាទុក...');
       try {
         const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'vehicle');
-        await setDoc(settingsRef, { currentOdometer: newOdo }, { merge: true });
-        window.closeOdoModal();
+        await setDoc(settingsRef, { legal: updatedLegal }, { merge: true });
+        legalData = updatedLegal;
+        renderLegal();
+        window.closeLegalModal();
         setSyncStatus('online', 'រក្សាទុកស្វ័យប្រវត្តិ');
-        showToast('បានកែប្រែគីឡូម៉ែត្របច្ចុប្បន្ន!');
+        showToast('បានរក្សាទុកព័ត៌មានពន្ធផ្លូវ / ឆៀក ជោគជ័យ!');
       } catch (err) {
         console.error(err);
         showToast('មានបញ្ហាក្នុងការរក្សាទុក', true);
@@ -1323,6 +1360,7 @@
 
     // Boot
     lucide.createIcons();
+    renderLegal();
     initFirebase();
   </script>
 </body>
