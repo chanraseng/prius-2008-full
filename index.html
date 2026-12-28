@@ -625,6 +625,10 @@
           <button onclick="setFilter('ផ្សេងៗ')" data-cat="ផ្សេងៗ" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200">ផ្សេងៗ</button>
         </div>
 
+        <!-- Records List Container -->
+        <div id="records-list" class="space-y-3"></div>
+      </div>
+
       <!-- Legal & Compliance Panel (Road Tax & Technical Inspection / ឆៀក) -->
       <div id="mpanel-legal" class="hidden space-y-4 fade-in">
         <!-- Vehicle Info Card -->
@@ -802,6 +806,98 @@
   </main>
 
   <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 flex items-center gap-2 z-40 shadow-lg">
+    <button onclick="switchMainTab('standards')" id="nav-mob-standards" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold transition">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span class="text-[11px] mt-0.5">ស្តង់ដារ & បច្ចេកទេស</span>
+    </button>
+    <button onclick="switchMainTab('maintenance')" id="nav-mob-maintenance" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium transition">
+      <i data-lucide="wrench" class="w-5 h-5"></i>
+      <span class="text-[11px] mt-0.5">ការថែទាំ & កំណត់ត្រា</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: Update Current Odometer -->
+  <div id="odo-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden fade-in">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm font-bold flex items-center gap-2">
+          <i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i>
+          កែប្រែគីឡូម៉ែត្របច្ចុប្បន្ន (ODO)
+        </h3>
+        <button onclick="closeOdoModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="handleSaveOdo(event)" class="p-5 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">គីឡូម៉ែត្របច្ចុប្បន្ន (km)</label>
+          <input type="number" id="in-current-odo" required min="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-mono text-base font-bold" placeholder="ឧ. 400415" />
+          <p class="text-[11px] text-slate-500 mt-1.5">💡 បញ្ជាក់៖ 248,806 miles ≈ <strong>400,415 km</strong></p>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closeOdoModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold">បោះបង់</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Maintenance Record -->
+  <div id="record-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden fade-in max-h-[90vh] flex flex-col">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <h3 id="record-modal-title" class="text-sm font-bold flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i>
+          បន្ថែមកំណត់ត្រាថែទាំថ្មី
+        </h3>
+        <button onclick="closeRecordModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="handleSaveRecord(event)" class="p-5 space-y-3.5 text-sm overflow-y-auto">
+        <input type="hidden" id="rec-id" value="" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">ប្រភេទការថែទាំ</label>
+          <select id="rec-category" onchange="autoSuggestNextOdo()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
+            <option value="ប្រេងម៉ាស៊ីន">ប្រេងម៉ាស៊ីន</option>
+            <option value="ប្រេងប្រអប់លេខ (ATF WS)">ប្រេងប្រអប់លេខ (ATF WS)</option>
+            <option value="ទឹកស្អំ (ម៉ាស៊ីន/Inverter)">ទឹកស្អំ (ម៉ាស៊ីន/Inverter)</option>
+            <option value="ប្រេងហ្វ្រាំង">ប្រេងហ្វ្រាំង</option>
+            <option value="តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់">តម្រងខ្យល់/ម៉ាស៊ីនត្រជាក់</option>
+            <option value="សំបកកង់/យ៉ាន់">សំបកកង់/យ៉ាន់</option>
+            <option value="អាគុយ (12V/Hybrid)">អាគុយ (12V/Hybrid)</option>
+            <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ថ្ងៃខែធ្វើការថែទាំ</label>
+            <input type="date" id="rec-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">តម្លៃ ($ USD)</label>
+            <input type="number" step="0.01" min="0" id="rec-cost" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" placeholder="0.00" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">គីឡូម៉ែត្រពេលប្តូរ (km)</label>
+            <input type="number" min="0" id="rec-odometer" oninput="autoSuggestNextOdo()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono font-bold" placeholder="400415" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ប្តូរលើកក្រោយ (km)</label>
+            <input type="number" min="0" id="rec-next-odometer" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono" placeholder="ស្វ័យប្រវត្តិ" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">កំណត់ចំណាំ (ម៉ាកប្រេង / ជាង / ផ្សេងៗ)</label>
+          <textarea id="rec-notes" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50" placeholder="ឧ. ប្រេង 5W-30 + Oil Filter នៅហាង..."></textarea>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeRecordModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold">បោះបង់</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Edit Legal Info (Road Tax / Inspection) -->
   <div id="legal-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden fade-in">
@@ -1340,6 +1436,180 @@
     window.askDeleteRecord = (id) => {
       deleteTargetId = id;
       document.getElementById('confirm-modal').classList.remove('hidden');
+    };
+
+    function renderDashboard() {
+      const odoEl = document.getElementById('dash-odo');
+      if (odoEl) odoEl.textContent = (Number(currentOdometer) || 0).toLocaleString();
+
+      const totalSpent = records.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+      const totalEl = document.getElementById('dash-total-spent');
+      if (totalEl) totalEl.textContent = totalSpent.toFixed(2);
+
+      const oilRecords = records.filter(r => r.category === 'ប្រេងម៉ាស៊ីន');
+      const lastOilEl = document.getElementById('dash-last-oil');
+      const lastOilUnitEl = document.getElementById('dash-last-oil-unit');
+      const nextOilEl = document.getElementById('dash-next-oil');
+      const nextOilSubEl = document.getElementById('dash-next-oil-sub');
+      const badgeEl = document.getElementById('dash-oil-badge');
+
+      if (oilRecords.length > 0) {
+        const latest = oilRecords[0];
+        const lastOdo = Number(latest.odometer) || 0;
+        const nextOdo = Number(latest.nextOdometer) || (lastOdo + 5000);
+        if (lastOilEl) lastOilEl.textContent = lastOdo.toLocaleString();
+        if (lastOilUnitEl) lastOilUnitEl.textContent = 'km';
+        if (nextOilEl) nextOilEl.textContent = nextOdo.toLocaleString();
+        if (nextOilSubEl) nextOilSubEl.textContent = 'km';
+
+        if (badgeEl) {
+          const remaining = nextOdo - (Number(currentOdometer) || 0);
+          if (currentOdometer > 0 && remaining <= 0) {
+            badgeEl.textContent = 'ដល់ពេលប្តូរ!';
+            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700';
+          } else if (currentOdometer > 0 && remaining <= 500) {
+            badgeEl.textContent = `សល់ ${remaining.toLocaleString()} km`;
+            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+          } else {
+            badgeEl.textContent = 'នៅល្អ';
+            badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
+          }
+        }
+      } else {
+        if (lastOilEl) lastOilEl.textContent = '—';
+        if (lastOilUnitEl) lastOilUnitEl.textContent = '';
+        if (nextOilEl) nextOilEl.textContent = '—';
+        if (nextOilSubEl) nextOilSubEl.textContent = '';
+        if (badgeEl) {
+          badgeEl.textContent = 'មិនទាន់មាន';
+          badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+        }
+      }
+    }
+
+    window.setFilter = (cat) => {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white';
+        } else {
+          btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200';
+        }
+      });
+      renderRecords();
+    };
+
+    window.openOdoModal = () => {
+      document.getElementById('in-current-odo').value = currentOdometer || '';
+      document.getElementById('odo-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeOdoModal = () => {
+      document.getElementById('odo-modal').classList.add('hidden');
+    };
+
+    window.handleSaveOdo = async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('សូម Log in ជាមួយ Google ជាមុនសិន', true);
+        return;
+      }
+      const newOdo = Number(document.getElementById('in-current-odo').value) || 0;
+      setSyncStatus('saving', 'កំពុងរក្សាទុក...');
+      try {
+        const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'vehicle');
+        await setDoc(settingsRef, { currentOdometer: newOdo }, { merge: true });
+        currentOdometer = newOdo;
+        renderDashboard();
+        window.closeOdoModal();
+        setSyncStatus('online', 'Sync លើ Cloud ជោគជ័យ');
+        showToast('បានកែប្រែគីឡូម៉ែត្របច្ចុប្បន្ន!');
+      } catch (err) {
+        console.error(err);
+        showToast('មានបញ្ហាក្នុងការរក្សាទុក', true);
+      }
+    };
+
+    window.autoSuggestNextOdo = () => {
+      const cat = document.getElementById('rec-category').value;
+      const odo = Number(document.getElementById('rec-odometer').value) || 0;
+      const interval = INTERVAL_MAP[cat] || 0;
+      if (odo > 0 && interval > 0) {
+        document.getElementById('rec-next-odometer').value = odo + interval;
+      }
+    };
+
+    window.openRecordModal = () => {
+      document.getElementById('rec-id').value = '';
+      document.getElementById('record-modal-title').innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i> បន្ថែមកំណត់ត្រាថែទាំថ្មី`;
+      document.getElementById('rec-category').value = 'ប្រេងម៉ាស៊ីន';
+      document.getElementById('rec-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('rec-cost').value = '';
+      document.getElementById('rec-odometer').value = currentOdometer || '';
+      document.getElementById('rec-next-odometer').value = currentOdometer ? currentOdometer + 5000 : '';
+      document.getElementById('rec-notes').value = '';
+      document.getElementById('record-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.editRecord = (id) => {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      document.getElementById('rec-id').value = r.id;
+      document.getElementById('record-modal-title').innerHTML = `<i data-lucide="edit-2" class="w-4 h-4 text-emerald-400"></i> កែប្រែកំណត់ត្រាថែទាំ`;
+      document.getElementById('rec-category').value = r.category || 'ប្រេងម៉ាស៊ីន';
+      document.getElementById('rec-date').value = r.date || '';
+      document.getElementById('rec-cost').value = r.cost || '';
+      document.getElementById('rec-odometer').value = r.odometer || '';
+      document.getElementById('rec-next-odometer').value = r.nextOdometer || '';
+      document.getElementById('rec-notes').value = r.notes || '';
+      document.getElementById('record-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeRecordModal = () => {
+      document.getElementById('record-modal').classList.add('hidden');
+    };
+
+    window.handleSaveRecord = async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('សូម Log in ជាមួយ Google ជាមុនសិន', true);
+        return;
+      }
+      const id = document.getElementById('rec-id').value;
+      const payload = {
+        category: document.getElementById('rec-category').value,
+        date: document.getElementById('rec-date').value,
+        cost: Number(document.getElementById('rec-cost').value) || 0,
+        odometer: Number(document.getElementById('rec-odometer').value) || 0,
+        nextOdometer: Number(document.getElementById('rec-next-odometer').value) || 0,
+        notes: document.getElementById('rec-notes').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      setSyncStatus('saving', 'កំពុងរក្សាទុក...');
+      try {
+        if (id) {
+          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'maintenance_records', id);
+          await updateDoc(docRef, payload);
+          showToast('បានកែប្រែកំណត់ត្រាជោគជ័យ!');
+        } else {
+          const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'maintenance_records');
+          await addDoc(colRef, payload);
+          showToast('បានបន្ថែមកំណត់ត្រាថ្មីជោគជ័យ!');
+        }
+        if (payload.odometer > currentOdometer) {
+          const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'vehicle');
+          await setDoc(settingsRef, { currentOdometer: payload.odometer }, { merge: true });
+        }
+        window.closeRecordModal();
+        setSyncStatus('online', 'Sync លើ Cloud ជោគជ័យ');
+      } catch (err) {
+        console.error(err);
+        showToast('មានបញ្ហាក្នុងការរក្សាទុក', true);
+      }
     };
     window.closeConfirmModal = () => {
       deleteTargetId = null;
