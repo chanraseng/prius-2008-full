@@ -561,189 +561,27 @@
       return `${toDisplayDist(kmVal).toLocaleString()} ${displayUnit}`;
     }
 
-    function showToast(msg, isError = false) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg border flex items-center gap-2 ${isError ? 'bg-red-600 border-red-500' : 'bg-slate-900 border-slate-700'}`;
-      setTimeout(() => el.classList.add('hidden'), 3000);
+    function formatDistBoth(kmVal) {
+      const km = Math.round(Number(kmVal) || 0);
+      const mi = Math.round(km / KM_PER_MILE);
+      return displayUnit === 'mi'
+        ? `${mi.toLocaleString()} mi (${km.toLocaleString()} km)`
+        : `${km.toLocaleString()} km (${mi.toLocaleString()} mi)`;
     }
 
-    window.switchMainTab = (tab) => {
-      ['tracker', 'specs', 'checklist', 'driving'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        if (t === tab) {
-          btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap';
-        } else {
-          btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap';
-        }
-      });
-      if (window.lucide) lucide.createIcons();
-    };
-
-    window.setDisplayUnit = (unit) => {
-      displayUnit = unit;
-      const btnKm = document.getElementById('unit-btn-km');
-      const btnMi = document.getElementById('unit-btn-mi');
-      if (unit === 'km') {
-        btnKm.className = 'px-2 py-0.5 rounded bg-emerald-600 text-white transition';
-        btnMi.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
-      } else {
-        btnMi.className = 'px-2 py-0.5 rounded bg-emerald-600 text-white transition';
-        btnKm.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
-      }
-      document.querySelectorAll('.rec-unit-lbl').forEach(el => el.textContent = unit);
-      renderDashboard();
-      renderAutoFluidsTracker();
-      renderRecords();
-      if (currentUser && db) {
-        setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { displayUnit }, { merge: true }).catch(() => {});
-      }
-    };
-
-    window.openOdoModal = () => {
-      document.getElementById('in-current-odo').value = currentOdometer > 0 ? toDisplayDist(currentOdometer) : '';
-      document.getElementById('in-current-odo-unit').value = displayUnit;
-      document.getElementById('odo-modal').classList.remove('hidden');
-    };
-
-    window.closeOdoModal = () => {
-      document.getElementById('odo-modal').classList.add('hidden');
-    };
-
-    window.handleSaveOdo = async (e) => {
-      e.preventDefault();
-      const val = Number(document.getElementById('in-current-odo').value) || 0;
-      const unit = document.getElementById('in-current-odo-unit').value;
-      currentOdometer = unit === 'mi' ? Math.round(val * KM_PER_MILE) : Math.round(val);
-      closeOdoModal();
-      renderDashboard();
-      renderAutoFluidsTracker();
-      if (currentUser && db) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { currentOdometer }, { merge: true });
-          showToast('បានរក្សាទុកចម្ងាយបច្ចុប្បន្ន!');
-        } catch (err) {
-          showToast('មានបញ្ហាក្នុងការរក្សាទុក!', true);
-        }
-      }
-    };
-
-    window.openRecordModal = (presetCategory = null, editId = null) => {
-      const modal = document.getElementById('record-modal');
-      document.querySelectorAll('.rec-unit-lbl').forEach(el => el.textContent = displayUnit);
-      if (editId) {
-        const rec = records.find(r => r.id === editId);
-        if (rec) {
-          document.getElementById('in-rec-id').value = rec.id;
-          document.getElementById('in-rec-category').value = rec.category;
-          document.getElementById('in-rec-date').value = rec.date || '';
-          document.getElementById('in-rec-cost').value = rec.cost || '';
-          document.getElementById('in-rec-odo').value = rec.odometer ? toDisplayDist(rec.odometer) : '';
-          document.getElementById('in-rec-next-odo').value = rec.nextOdometer ? toDisplayDist(rec.nextOdometer) : '';
-          document.getElementById('in-rec-notes').value = rec.notes || '';
-        }
-      } else {
-        document.getElementById('in-rec-id').value = '';
-        document.getElementById('in-rec-category').value = presetCategory || 'engine_oil';
-        document.getElementById('in-rec-date').value = new Date().toISOString().slice(0, 10);
-        document.getElementById('in-rec-cost').value = '';
-        document.getElementById('in-rec-odo').value = currentOdometer > 0 ? toDisplayDist(currentOdometer) : '';
-        document.getElementById('in-rec-next-odo').value = '';
-        document.getElementById('in-rec-notes').value = '';
-      }
-      modal.classList.remove('hidden');
-    };
-
-    window.closeRecordModal = () => {
-      document.getElementById('record-modal').classList.add('hidden');
-    };
-
-    window.handleSaveRecord = async (e) => {
-      e.preventDefault();
-      if (!currentUser || !db) {
-        showToast('សូម Log in ជាមួយ Google ជាមុន!', true);
-        return;
-      }
-      const id = document.getElementById('in-rec-id').value || ('rec_' + Date.now());
-      const category = document.getElementById('in-rec-category').value;
-      const date = document.getElementById('in-rec-date').value;
-      const cost = parseFloat(document.getElementById('in-rec-cost').value) || 0;
-      const odoInput = Number(document.getElementById('in-rec-odo').value) || 0;
-      const nextOdoInput = document.getElementById('in-rec-next-odo').value;
-      const odometer = fromDisplayDist(odoInput);
-
-      const fluidDef = FLUID_ITEMS.find(f => f.key === category);
-      let nextOdometer = 0;
-      if (nextOdoInput) {
-        nextOdometer = fromDisplayDist(Number(nextOdoInput));
-      } else if (fluidDef) {
-        nextOdometer = odometer + fluidDef.intervalKm;
-      }
-
-      const payload = {
-        id,
-        category,
-        date,
-        cost,
-        odometer,
-        nextOdometer,
-        notes: document.getElementById('in-rec-notes').value.trim(),
-        updatedAt: Date.now()
-      };
-
-      try {
-        await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'records', id), payload);
-        if (odometer > currentOdometer) {
-          currentOdometer = odometer;
-          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { currentOdometer }, { merge: true });
-        }
-        closeRecordModal();
-        showToast('បានរក្សាទុកកំណត់ត្រា!');
-      } catch (err) {
-        console.error(err);
-        showToast('បរាជ័យក្នុងការរក្សាទុក!', true);
-      }
-    };
-
-    window.deleteRecord = async (id) => {
-      if (!currentUser || !db) return;
-      try {
-        await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'records', id));
-        showToast('បានលុបកំណត់ត្រា!');
-      } catch (err) {
-        showToast('បរាជ័យក្នុងការលុប!', true);
-      }
-    };
-
-    function renderDashboard() {
-      document.getElementById('dash-odo').textContent = toDisplayDist(currentOdometer).toLocaleString();
-      document.getElementById('dash-odo-unit').textContent = displayUnit;
-      const altVal = displayUnit === 'km'
-        ? `≈ ${Math.round(currentOdometer / KM_PER_MILE).toLocaleString()} mi`
-        : `≈ ${Math.round(currentOdometer).toLocaleString()} km`;
-      document.getElementById('dash-odo-alt').textContent = currentOdometer > 0 ? altVal : '';
-      document.getElementById('auto-odo-label').textContent = formatDist(currentOdometer);
-
-      const totalSpent = records.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
-      document.getElementById('dash-total-spent').textContent = `$${totalSpent.toFixed(2)}`;
-      document.getElementById('dash-records-count').textContent = `${records.length} កំណត់ត្រា`;
-
-      const oilRecords = records
-        .filter(r => r.category === 'engine_oil')
-        .sort((a, b) => (b.odometer || 0) - (a.odometer || 0));
-
+    function showToast(msg, isError = false) {
+// ... existing code ... -->
       const badge = document.getElementById('dash-oil-badge');
       if (oilRecords.length > 0) {
         const last = oilRecords[0];
         const next = last.nextOdometer || (last.odometer + 5000);
         const remaining = next - currentOdometer;
-        document.getElementById('dash-last-oil').textContent = formatDist(last.odometer);
+        document.getElementById('dash-last-oil').textContent = formatDistBoth(last.odometer);
         document.getElementById('dash-last-oil-date').textContent = last.date || '—';
-        document.getElementById('dash-next-oil').textContent = formatDist(next);
+        document.getElementById('dash-next-oil').textContent = formatDistBoth(next);
         document.getElementById('dash-next-oil-sub').textContent = remaining > 0
-          ? `នៅសល់ ${formatDist(remaining)} ទៀត`
-          : `ហួស ${formatDist(Math.abs(remaining))} ហើយ!`;
+          ? `នៅសល់ ${formatDistBoth(remaining)} ទៀត`
+          : `ហួស ${formatDistBoth(Math.abs(remaining))} ហើយ!`;
 
         if (remaining <= 0) {
           badge.textContent = 'ដល់ពេលប្តូរ!';
@@ -759,7 +597,7 @@
         document.getElementById('dash-last-oil').textContent = '—';
         document.getElementById('dash-last-oil-date').textContent = 'មិនទាន់មានទិន្នន័យ';
         document.getElementById('dash-next-oil').textContent = '—';
-        document.getElementById('dash-next-oil-sub').textContent = 'រៀងរាល់ 5,000 km';
+        document.getElementById('dash-next-oil-sub').textContent = 'រៀងរាល់ 5,000 km (3,107 mi)';
         badge.textContent = 'មិនទាន់មាន';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
       }
@@ -797,8 +635,8 @@
 
           detailHtml = `
             <div class="text-[11px] text-slate-600 space-y-0.5">
-              <p>ប្តូរចុងក្រោយ៖ <strong>${formatDist(lastRec.odometer)}</strong> (${lastRec.date || '—'})</p>
-              <p>ប្តូរលើកក្រោយ៖ <strong>${formatDist(next)}</strong> — ${remaining > 0 ? `<span class="text-emerald-700 font-semibold">នៅសល់ ${formatDist(remaining)}</span>` : `<span class="text-red-600 font-bold">ហួស ${formatDist(Math.abs(remaining))}!</span>`}</p>
+              <p>ប្តូរចុងក្រោយ៖ <strong>${formatDistBoth(lastRec.odometer)}</strong> (${lastRec.date || '—'})</p>
+              <p>ប្តូរលើកក្រោយ៖ <strong>${formatDistBoth(next)}</strong> — ${remaining > 0 ? `<span class="text-emerald-700 font-semibold">នៅសល់ ${formatDistBoth(remaining)}</span>` : `<span class="text-red-600 font-bold">ហួស ${formatDistBoth(Math.abs(remaining))}!</span>`}</p>
             </div>
           `;
         }
@@ -812,7 +650,7 @@
                 </div>
                 <div>
                   <h3 class="text-xs font-bold text-slate-900 leading-tight">${item.label}</h3>
-                  <p class="text-[10px] text-slate-500">រៀងរាល់ ${formatDist(item.intervalKm)}</p>
+                  <p class="text-[10px] text-slate-500">រៀងរាល់ ${formatDistBoth(item.intervalKm)}</p>
                 </div>
               </div>
               ${statusBadge}
@@ -847,7 +685,7 @@
           <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-50">
             <div class="space-y-0.5">
               <p class="font-bold text-slate-900">${label} <span class="font-normal text-slate-400">• ${r.date || '—'}</span></p>
-              <p class="text-slate-600">ចម្ងាយ៖ <strong>${formatDist(r.odometer)}</strong> ${r.nextOdometer ? `→ លើកក្រោយ ${formatDist(r.nextOdometer)}` : ''}</p>
+              <p class="text-slate-600">ចម្ងាយ៖ <strong>${formatDistBoth(r.odometer)}</strong> ${r.nextOdometer ? `→ លើកក្រោយ ${formatDistBoth(r.nextOdometer)}` : ''}</p>
               ${r.notes ? `<p class="text-[11px] text-slate-500">${r.notes}</p>` : ''}
             </div>
             <div class="flex items-center gap-3 self-end sm:self-center">
