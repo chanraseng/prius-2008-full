@@ -37,15 +37,18 @@
       </div>
 
       <!-- Main Navigation Tabs -->
-      <nav class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-semibold w-full sm:w-auto justify-between sm:justify-start">
-        <button onclick="switchMainTab('tracker')" id="tab-btn-tracker" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition flex items-center justify-center gap-1.5">
+      <nav class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-semibold w-full sm:w-auto justify-between sm:justify-start overflow-x-auto">
+        <button onclick="switchMainTab('tracker')" id="tab-btn-tracker" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap">
           <i data-lucide="gauge" class="w-3.5 h-3.5"></i> ការថែទាំ
         </button>
-        <button onclick="switchMainTab('specs')" id="tab-btn-specs" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
-          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> ស្តង់ដារ
+        <button onclick="switchMainTab('specs')" id="tab-btn-specs" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> ស្តង់ដារ & គន្លឹះ
         </button>
-        <button onclick="switchMainTab('checklist')" id="tab-btn-checklist" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
+        <button onclick="switchMainTab('checklist')" id="tab-btn-checklist" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap">
           <i data-lucide="check-square" class="w-3.5 h-3.5"></i> DIY ប្រចាំខែ
+        </button>
+        <button onclick="switchMainTab('driving')" id="tab-btn-driving" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="navigation" class="w-3.5 h-3.5"></i> មគ្គុទ្ទេសក៍បើកបរ
         </button>
       </nav>
 
@@ -199,7 +202,7 @@
       </div> <!-- End #tracker-content -->
     </section>
 
-    <!-- ================= TAB 2: SPECS & BRANDS ================= -->
+    <!-- ================= TAB 2: SPECS, BRANDS & MODS ================= -->
     <section id="tab-specs" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
         <div>
@@ -242,6 +245,48 @@
           </div>
         </div>
       </div>
+
+      <!-- Tips & Upgrades Summary -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i> គន្លឹះប្រើប្រាស់ & ការលេងសំខាន់ៗ (Prius 2008)
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">សង្ខេបចម្លើយ និងការណែនាំបច្ចេកទេសសំខាន់ៗសម្រាប់រថយន្តរបស់អ្នក</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <!-- Fuel Recommendation -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">⛽ សាំងធម្មតា (Regular 92) នៅកម្ពុជា</h3>
+            <p class="text-slate-700">• <strong>Prius 2008</strong> តម្រូវឱ្យចាក់តែ<strong>សាំងធម្មតា</strong> (មិនបាច់ Super 95 ទេ)។</p>
+            <p class="text-emerald-700 font-medium">• ជម្រើសល្អបំផុត (មិនមែនថៃ)៖ <strong>TotalEnergies</strong> (លេខ ១ - សារធាតុ Excellium) & <strong>Caltex</strong> (Techron)។</p>
+            <p class="text-slate-600">• <strong>BVM (ខ្មែរ)៖</strong> ចាក់បានធម្មតា ឱ្យតែរើសស្ថានីយធំៗ។ រៀងរាល់ ៣–៤ ដងម្តង គួរឆ្លាស់ចាក់ TotalEnergies ឬ Caltex ដើម្បីជួយលាងប៊ិច។</p>
+          </div>
+
+          <!-- Wheels & Tires -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">🛞 ការលេងយ៉ាន់ & សំបកកង់</h3>
+            <p class="text-slate-700">• យ៉ាន់ស៊ីន <strong>15"</strong> (185/65R15) ស៊ីសាំងតិចបំផុត និងទន់ស្រួល។</p>
+            <p class="text-slate-700">• បើចង់ស្អាត កាច ហើយរត់ស្ទុះល្អ៖ គួរប្រើ <strong>17" (215/45R17)</strong> ជាទំហំតុល្យភាពបំផុត។</p>
+            <p class="text-amber-700">• យ៉ាន់ <strong>18" (225/40R18)</strong> ស្អាតខ្លាំង ប៉ុន្តែរឹងជាងមុន ស៊ីសាំងបន្ថែមបន្តិច និងត្រូវប្រយ័ត្នជង្ហុក។</p>
+          </div>
+
+          <!-- Air Spring Helper -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">🎈 ពោងខ្យល់ជំនួយរ៉ឺស័រ (Air Spring Helper)</h3>
+            <p class="text-slate-700">• ជិះធម្មតា ១–២ នាក់៖ <strong>មិនចាំបាច់ដាក់ទេ</strong> ព្រោះធ្វើឱ្យបូមក្រោយរឹង និងលោតជាងមុន។</p>
+            <p class="text-slate-600">• បើឧស្សាហ៍ដឹកពេញ ៤–៥ នាក់ & ឥវ៉ាន់ធ្ងន់ (ការពារកង់ 18" កកិត)៖ អាចដាក់បាន តែត្រូវ<strong>សប់ខ្យល់តិចៗល្មម</strong>។</p>
+          </div>
+
+          <!-- Spoiler & Throttle Controller -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">🏎️ Spoiler & ឧបករណ៍ Throttle Controller</h3>
+            <p class="text-slate-700">• <strong>Spoiler បកបិទ (No-Drill)៖</strong> ត្រូវរកស៊េរី <strong>Prius 2004–2009 (NHW20)</strong> ប៉ុណ្ណោះ (កុំទិញខុសស៊េរី Sedan ឬ ZVW30 2010–2015)។</p>
+            <p class="text-red-700">• <strong>Throttle Controller ($180) / EcoOBD2៖</strong> មិនណែនាំឱ្យទិញទេ! វាមិនបន្ថែមកម្លាំងសេះ ឬសន្សំសាំងពិតប្រាកដឡើយ (គ្រាន់តែបោកសញ្ញាឈ្នាន់ហ្គែរ)។</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ================= TAB 3: DIY CHECKLIST ================= -->
@@ -260,6 +305,95 @@
         </div>
         <div id="diy-checklist-container" class="space-y-2.5">
           <!-- Dynamically rendered -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: DRIVING GUIDE ================= -->
+    <section id="tab-driving" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="navigation" class="w-5 h-5 text-emerald-600"></i> មគ្គុទ្ទេសក៍បើកបរ Toyota Prius 2008 (Gen 2)
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">របៀបប្រើប្រាស់ តិចនិចតាមរដូវកាល Cruise Control និងប្រព័ន្ធខ្យល់ចេញចូល</p>
+        </div>
+
+        <!-- 1. Start, Drive, Park, Stop -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+            <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> ១. របៀបបើកបរ ចាប់ផ្តើម ចត និងឈប់
+          </h3>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-5">
+            <li><strong>ចាប់ផ្តើម (Start)៖</strong> ជាន់ហ្វ្រាំងឱ្យជាប់ → ចុចប៊ូតុង <strong>POWER</strong> រហូតលោតពាក្យ <strong>READY</strong> ពណ៌បៃតងនៅលើកុងទ័រ ទើបអាចដាក់លេខចេញដំណើរបាន។</li>
+            <li><strong>ការបើកបរ (D & B)៖</strong> ប្រើលេខ <strong>D</strong> សម្រាប់ផ្លូវធម្មតា។ ប្រើលេខ <strong>B (Engine Brake)</strong> តែពេល<strong>ចុះចំណោតភ្នំវែងៗ</strong> ដើម្បីជួយទប់ល្បឿន និងកុំឱ្យក្តៅស្បែកហ្វ្រាំង។</li>
+            <li><strong>ការចត និងឈប់ (Stop & Park)៖</strong> ជាន់ហ្វ្រាំងឱ្យឈប់ស្និទ្ធ → ចុចប៊ូតុង <strong>P</strong> → ជាន់<strong>ហ្វ្រាំងដៃ (Parking Brake នៅខាងឆ្វេងក្រោម)</strong> ដើម្បីកុំឱ្យធ្ងន់កន្លឹះប្រអប់លេខ ជាពិសេសពេលចតលើទីជម្រាល → រួចចុច <strong>POWER</strong> ដើម្បីពន្លត់ម៉ាស៊ីន។</li>
+            <li><strong>⚠️ ចំណាំសំខាន់៖</strong> ជៀសវាងដាក់លេខ <strong>N</strong> ចោលយូរពេលកំពុងបើក ឬឈប់ ព្រោះអាគុយ Hybrid <strong>មិនសាកភ្លើងទេ</strong> នៅក្នុងលេខ N ។</li>
+          </ul>
+        </div>
+
+        <!-- 2. Cruise Control -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+            <i data-lucide="gauge-circle" class="w-4 h-4 text-emerald-600"></i> ២. របៀបប្រើ Cruise Control (ដងតូចខាងស្តាំក្រោមចង្កូត)
+          </h3>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-5">
+            <li><strong>បើកដំណើរការ (ON)៖</strong> ចុចប៊ូតុង <strong>ON-OFF</strong> នៅចុងដង Cruise Control (វានឹងលោតរូប <strong>CRUISE</strong> ពណ៌បៃតងលើកុងទ័រ)។</li>
+            <li><strong>កំណត់ល្បឿន (SET)៖</strong> បើកបរដល់ល្បឿនដែលចង់បាន (ត្រូវលើសពី <strong>~40 km/h</strong>) រួច<strong>ទាញដងចុះក្រោម (- SET)</strong> ហើយលែងជើងហ្គែរ ឡាននឹងរត់រក្សាល្បឿននោះដោយស្វ័យប្រវត្តិ។</li>
+            <li><strong>បន្ថែម / បន្ថយល្បឿន៖</strong> <strong>គាស់ដងឡើងលើ (+ RES)</strong> ដើម្បីបង្កើនល្បឿន ឬ <strong>ទាញចុះក្រោម (- SET)</strong> ដើម្បីបន្ថយល្បឿន (ម្តងៗ ~1.6 km/h)។</li>
+            <li><strong>ផ្តាច់ / បិទ (CANCEL / OFF)៖</strong> ជាន់ហ្វ្រាំង ឬទាញដងមករកខ្លួន (<strong>CANCEL</strong>) ដើម្បីផ្តាច់បណ្តោះអាសន្ន។ ចុចប៊ូតុង <strong>ON-OFF</strong> ម្តងទៀតដើម្បីបិទទាំងស្រុង។</li>
+            <li><strong>⚠️ ការប្រុងប្រយ័ត្ន៖</strong> ប្រើតែលើផ្លូវហាយវេ ឬផ្លូវត្រង់ទូលាយប៉ុណ្ណោះ។ <strong>ហាមប្រើ</strong>ពេលភ្លៀងធ្លាក់ខ្លាំង ផ្លូវរអិល ឬស្ទះចរាចរណ៍។</li>
+          </ul>
+        </div>
+
+        <!-- 3. Air Recirculation vs Fresh Air -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+            <i data-lucide="wind" class="w-4 h-4 text-sky-600"></i> ៣. របៀបប្រើប៊ូតុងបើក/បិទខ្យល់ចេញចូល (Recirculate vs Fresh Air)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
+              <p class="font-bold text-slate-900">🔁 បិទខ្យល់ក្រៅ (Recirculate — ព្រួញវិលក្នុងឡាន)</p>
+              <p class="text-slate-600">• ប្រើពេល <strong>បើកបរក្នុងក្រុង</strong> ផ្លូវមានផ្សែងឡាន ធូលីហុយ ឬក្លិនស្អុយ។</p>
+              <p class="text-slate-600">• ប្រើពេល <strong>មេឃក្តៅខ្លាំង</strong> ដើម្បីឱ្យម៉ាស៊ីនត្រជាក់ឆាប់ត្រជាក់ និងសន្សំភ្លើងអាគុយ។</p>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
+              <p class="font-bold text-slate-900">🌬️ បើកខ្យល់ក្រៅ (Fresh Air — ព្រួញចូលពីក្រៅ)</p>
+              <p class="text-slate-600">• ប្រើពេល <strong>ធ្វើដំណើរឆ្ងាយលើផ្លូវជាតិ / ជនបទ</strong> (អាកាសធាតុបរិសុទ្ធ) រៀងរាល់ ៣០–៦០ នាទីម្តង ដើម្បីនាំអុកស៊ីសែនថ្មីចូលឡាន កុំឱ្យអ្នកបើកបរងងុយគេង។</p>
+              <p class="text-slate-600">• ប្រើពេល <strong>កញ្ចក់ឡើងអ័ព្ទពេលភ្លៀង</strong> ដើម្បីជួយបំបាត់អ័ព្ទបានលឿន។</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Seasonal Driving Tips -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+            <i data-lucide="cloud-rain" class="w-4 h-4 text-sky-600"></i> ៤. តិចនិចបើកបរតាមរដូវកាល
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
+              <p class="font-bold text-slate-900">🌧️ រដូវភ្លៀង & ផ្លូវលិចទឹក</p>
+              <p class="text-slate-600">• បន្ថយល្បឿន និងទុកគម្លាតសុវត្ថិភាព (ការពាររអិលកង់លើផ្លូវសើម)។</p>
+              <p class="text-slate-600">• <strong>ហាមបើកកាត់ទឹកជ្រៅ</strong> លើសពាក់កណ្តាលកង់ឡាន ព្រោះអាចចូលប្រព័ន្ធភ្លើង Hybrid និងអាគុយ។</p>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
+              <p class="font-bold text-slate-900">☀️ រដូវក្តៅខ្លាំង</p>
+              <p class="text-slate-600">• ចតឡានក្នុងម្លប់ និងបើកកញ្ចក់ហើបបន្តិច ដើម្បីការពារអាគុយ Hybrid កុំឱ្យឡើងកម្តៅខ្លាំង។</p>
+              <p class="text-slate-600">• កុំបិទរន្ធខ្យល់ត្រជាក់អាគុយ Hybrid (នៅខាងស្តាំកៅអីក្រោយ)។</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Traffic, Mud & Sand Tips -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> ៥. ទិចនិចពេលស្ទះផ្លូវ ដីភក់ និងដីខ្សាច់
+          </h3>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-5">
+            <li><strong>ពេលស្ទះផ្លូវយូរ៖</strong> រក្សាឡាននៅលេខ <strong>D</strong> ជាន់ហ្វ្រាំង (ឬដាក់ <strong>P</strong>) <strong>កុំដាក់ N</strong>។ ពេលអាគុយ Hybrid ធ្លាក់ដល់ ២ កាំ ម៉ាស៊ីនសាំងនឹងបញ្ឆេះសាកភ្លើងដោយស្វ័យប្រវត្តិ។</li>
+            <li><strong>ពេលជាប់ដីភក់ ឬដីខ្សាច់៖</strong> Prius Gen 2 មានប្រព័ន្ធ <strong>Traction Control</strong> តឹងរ៉ឹងណាស់ (ពេលកង់វិលរអិល វានឹងកាត់ផ្តាច់កម្លាំងម៉ូទ័រភ្លាម)។</li>
+            <li><strong>ដំណោះស្រាយ៖</strong> កុំជាន់ហ្គែរកប់ៗ! ត្រូវដាក់លេខ <strong>D / R</strong> ជាន់ហ្គែរស្រាលៗថ្នមៗ ហើយយកបន្ទះក្តារ ក្រណាត់ ឬថ្មតូចៗមកកល់ក្រោមកង់មុខទាំងពីរ ដើម្បីឱ្យកង់ខាំជាប់ដីចេញបាន។</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -435,123 +569,19 @@
     }
 
     window.switchMainTab = (tab) => {
-      ['tracker', 'specs', 'checklist'].forEach(t => {
+      ['tracker', 'specs', 'checklist', 'driving'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-btn-${t}`);
         if (t === tab) {
-          btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition flex items-center justify-center gap-1.5';
+          btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap';
         } else {
-          btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+          btn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap';
         }
       });
+      if (window.lucide) lucide.createIcons();
     };
 
-    async function saveUserSettings() {
-      if (!currentUser || !db) return;
-      try {
-        const settingsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'main');
-        await setDoc(settingsRef, {
-          currentOdometer,
-          displayUnit,
-          diyChecked,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      } catch (err) {
-        console.error('Save settings error:', err);
-      }
-    }
-
-    function updateAuthUI(user) {
-      const btnLogin = document.getElementById('btn-google-login');
-      const profile = document.getElementById('user-profile');
-      const authGate = document.getElementById('auth-gate');
-      const trackerContent = document.getElementById('tracker-content');
-
-      if (user) {
-        btnLogin.classList.add('hidden');
-        profile.classList.remove('hidden');
-        document.getElementById('user-photo').src = user.photoURL || 'https://placehold.co/64x64/0f172a/10b981?text=U';
-        document.getElementById('user-name').textContent = user.displayName || user.email || 'User';
-        authGate.classList.add('hidden');
-        trackerContent.classList.remove('hidden');
-      } else {
-        btnLogin.classList.remove('hidden');
-        profile.classList.add('hidden');
-        authGate.classList.remove('hidden');
-        trackerContent.classList.add('hidden');
-        records = [];
-        currentOdometer = 0;
-        diyChecked = {};
-        renderDashboard();
-        renderRecords();
-        renderChecklist();
-      }
-      lucide.createIcons();
-    }
-
-    window.signInWithGoogle = async () => {
-      if (!auth) {
-        showToast('មិនទាន់មានការកំណត់ Firebase Config ទេ', true);
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-        showToast('ចូលគណនី Google បានជោគជ័យ!');
-      } catch (err) {
-        console.error(err);
-        if (err.code === 'auth/unauthorized-domain') {
-          showToast('Domain នេះមិនទាន់បានអនុញ្ញាតក្នុង Firebase Console (Authorized domains) ទេ។ សូមប្រើលើ GitHub Pages ឬបន្ថែម Domain ក្នុង Firebase។', true);
-        } else {
-          showToast('បរាជ័យក្នុងការ Log in: ' + (err.message || ''), true);
-        }
-      }
-    };
-
-    window.signOutUser = async () => {
-      if (!auth) return;
-      try {
-        if (unsubscribeRecords) { unsubscribeRecords(); unsubscribeRecords = null; }
-        await signOut(auth);
-        showToast('បានចាកចេញពីគណនី Google រួចរាល់!');
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
-    async function loadUserData(user) {
-      if (!db || !user) return;
-      try {
-        const settingsRef = doc(db, 'artifacts', appId, 'users', user.uid, 'settings', 'main');
-        const snap = await getDoc(settingsRef);
-        if (snap.exists()) {
-          const data = snap.data();
-          currentOdometer = Number(data.currentOdometer) || 0;
-          displayUnit = data.displayUnit || 'km';
-          diyChecked = data.diyChecked || {};
-        } else {
-          currentOdometer = 0;
-          displayUnit = 'km';
-          diyChecked = {};
-        }
-        setDisplayUnit(displayUnit, false);
-        renderChecklist();
-
-        if (unsubscribeRecords) unsubscribeRecords();
-        const recordsCol = collection(db, 'artifacts', appId, 'users', user.uid, 'records');
-        unsubscribeRecords = onSnapshot(recordsCol, (snapshot) => {
-          records = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderDashboard();
-          renderRecords();
-        }, (err) => {
-          console.error('Records sync error:', err);
-        });
-      } catch (err) {
-        console.error('Load user data error:', err);
-      }
-    }
-
-    window.setDisplayUnit = (unit, shouldSave = true) => {
+    window.setDisplayUnit = (unit) => {
       displayUnit = unit;
       const btnKm = document.getElementById('unit-btn-km');
       const btnMi = document.getElementById('unit-btn-mi');
@@ -563,243 +593,113 @@
         btnKm.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
       }
       document.querySelectorAll('.rec-unit-lbl').forEach(el => el.textContent = unit);
-      if (shouldSave && currentUser) saveUserSettings();
       renderDashboard();
-      renderRecords();
-    };
-
-    function renderDashboard() {
-      document.getElementById('dash-odo').textContent = toDisplayDist(currentOdometer).toLocaleString();
-      document.getElementById('dash-odo-unit').textContent = displayUnit;
-      const altVal = displayUnit === 'mi'
-        ? `≈ ${Math.round(currentOdometer).toLocaleString()} km`
-        : `≈ ${Math.round(currentOdometer / KM_PER_MILE).toLocaleString()} mi`;
-      document.getElementById('dash-odo-alt').textContent = currentOdometer > 0 ? altVal : '';
-      document.getElementById('auto-odo-label').textContent = formatDist(currentOdometer);
-
-      const totalSpent = records.reduce((s, r) => s + (Number(r.cost) || 0), 0);
-      document.getElementById('dash-total-spent').textContent = `$${totalSpent.toFixed(2)}`;
-      document.getElementById('dash-records-count').textContent = `${records.length} កំណត់ត្រា`;
-
-      // Oil Summary
-      const oilRecs = records.filter(r => r.category === 'engine_oil').sort((a, b) => (b.odometer || 0) - (a.odometer || 0));
-      const lastOil = oilRecs[0];
-      const badge = document.getElementById('dash-oil-badge');
-      if (lastOil) {
-        document.getElementById('dash-last-oil').textContent = formatDist(lastOil.odometer);
-        document.getElementById('dash-last-oil-date').textContent = lastOil.date || '';
-        const nextKm = Number(lastOil.nextOdometer) || (Number(lastOil.odometer) + 5000);
-        const remKm = nextKm - currentOdometer;
-        document.getElementById('dash-next-oil').textContent = formatDist(nextKm);
-        if (currentOdometer > 0 && remKm <= 0) {
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700';
-          badge.textContent = 'ដល់ពេលប្តូរ!';
-          document.getElementById('dash-next-oil-sub').textContent = `ហួស ${formatDist(Math.abs(remKm))}`;
-        } else if (currentOdometer > 0 && remKm <= 500) {
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
-          badge.textContent = 'ជិតដល់';
-          document.getElementById('dash-next-oil-sub').textContent = `នៅសល់ ${formatDist(remKm)}`;
-        } else {
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-          badge.textContent = 'នៅល្អ';
-          document.getElementById('dash-next-oil-sub').textContent = currentOdometer > 0 ? `នៅសល់ ${formatDist(remKm)}` : 'រៀងរាល់ 5,000 km';
-        }
-      } else {
-        document.getElementById('dash-last-oil').textContent = '—';
-        document.getElementById('dash-last-oil-date').textContent = 'មិនទាន់មានទិន្នន័យ';
-        document.getElementById('dash-next-oil').textContent = '—';
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
-        badge.textContent = 'មិនទាន់មាន';
-      }
-
       renderAutoFluidsTracker();
-    }
-
-    function renderAutoFluidsTracker() {
-      const grid = document.getElementById('auto-fluids-grid');
-      grid.innerHTML = FLUID_ITEMS.map(item => {
-        const recs = records.filter(r => r.category === item.key).sort((a, b) => (b.odometer || 0) - (a.odometer || 0));
-        const last = recs[0];
-        let statusText = 'មិនទាន់បំពេញ';
-        let statusClass = 'bg-slate-100 text-slate-600';
-        let barPct = 0;
-        let barColor = 'bg-slate-300';
-        let detailText = `រៀងរាល់ ${formatDist(item.intervalKm)}`;
-
-        if (last) {
-          const nextKm = Number(last.nextOdometer) || (Number(last.odometer) + item.intervalKm);
-          const remKm = nextKm - currentOdometer;
-          const usedKm = Math.max(0, currentOdometer - (Number(last.odometer) || 0));
-          barPct = Math.min(100, Math.round((usedKm / item.intervalKm) * 100));
-
-          if (currentOdometer > 0 && remKm <= 0) {
-            statusText = 'ដល់ពេលប្តូរ!';
-            statusClass = 'bg-red-100 text-red-700';
-            barColor = 'bg-red-500';
-            detailText = `ហួស ${formatDist(Math.abs(remKm))} • ចុងក្រោយ ${last.date || ''}`;
-          } else if (currentOdometer > 0 && remKm <= item.intervalKm * 0.15) {
-            statusText = 'ជិតដល់';
-            statusClass = 'bg-amber-100 text-amber-700';
-            barColor = 'bg-amber-500';
-            detailText = `នៅសល់ ${formatDist(remKm)} • ចុងក្រោយ ${last.date || ''}`;
-          } else {
-            statusText = 'នៅល្អ';
-            statusClass = 'bg-emerald-100 text-emerald-700';
-            barColor = 'bg-emerald-500';
-            detailText = currentOdometer > 0 ? `នៅសល់ ${formatDist(remKm)} • ចុងក្រោយ ${last.date || ''}` : `ប្តូរចុងក្រោយ ${last.date || ''}`;
-          }
-        }
-
-        return `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5 flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">
-                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <h4 class="text-xs font-bold text-slate-900">${item.label}</h4>
-                  <p class="text-[10px] text-slate-500">${detailText}</p>
-                </div>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusClass}">${statusText}</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} transition-all" style="width:${barPct}%"></div>
-            </div>
-            <div class="flex justify-end">
-              <button onclick="openRecordModal('${item.key}')" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
-                <i data-lucide="calendar-plus" class="w-3 h-3"></i> ${last ? 'កត់ត្រាប្តូរថ្មី' : 'បំពេញថ្ងៃប្តូរ'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function renderRecords() {
-      const list = document.getElementById('records-list');
-      if (!records.length) {
-        list.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">មិនទាន់មានកំណត់ត្រាថែទាំទេ។ សូមចុច «+ បន្ថែមកំណត់ត្រាថ្មី»!</div>`;
-        return;
+      renderRecords();
+      if (currentUser && db) {
+        setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { displayUnit }, { merge: true }).catch(() => {});
       }
-      const sorted = [...records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      list.innerHTML = sorted.map(r => {
-        const meta = FLUID_ITEMS.find(i => i.key === r.category);
-        const title = meta ? meta.label : 'ផ្សេងៗ';
-        return `
-          <div class="px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-900 truncate">${title}</span>
-                <span class="text-[10px] text-slate-500">${r.date || ''}</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">
-                ចម្ងាយ: <strong>${formatDist(r.odometer)}</strong>
-                ${r.notes ? ` • ${r.notes}` : ''}
-              </p>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <span class="text-xs font-bold text-emerald-600">$${(Number(r.cost) || 0).toFixed(2)}</span>
-              <button onclick="deleteRecord('${r.id}')" class="text-slate-400 hover:text-red-500 transition" title="លុប">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById('diy-checklist-container');
-      container.innerHTML = DIY_ITEMS.map((text, idx) => {
-        const checked = !!diyChecked[idx];
-        return `
-          <label onclick="toggleDiyItem(${idx})" class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}">
-            <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300'}">
-              ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
-            </div>
-            <span class="text-xs font-semibold ${checked ? 'line-through opacity-75' : ''}">${text}</span>
-          </label>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    window.toggleDiyItem = (idx) => {
-      if (!currentUser) { showToast('សូម Log in ជាមួយ Google ជាមុនសិន!', true); return; }
-      diyChecked[idx] = !diyChecked[idx];
-      saveUserSettings();
-      renderChecklist();
     };
 
-    window.resetChecklist = () => {
-      if (!currentUser) { showToast('សូម Log in ជាមួយ Google ជាមុនសិន!', true); return; }
-      diyChecked = {};
-      saveUserSettings();
-      renderChecklist();
-      showToast('បាន Reset បញ្ជី DIY រួចរាល់!');
-    };
-
-    // ODO Modal
     window.openOdoModal = () => {
-      if (!currentUser) { showToast('សូម Log in ជាមួយ Google ជាមុនសិន!', true); return; }
-      document.getElementById('in-current-odo').value = currentOdometer ? toDisplayDist(currentOdometer) : '';
+      document.getElementById('in-current-odo').value = currentOdometer > 0 ? toDisplayDist(currentOdometer) : '';
       document.getElementById('in-current-odo-unit').value = displayUnit;
       document.getElementById('odo-modal').classList.remove('hidden');
-      lucide.createIcons();
     };
-    window.closeOdoModal = () => document.getElementById('odo-modal').classList.add('hidden');
+
+    window.closeOdoModal = () => {
+      document.getElementById('odo-modal').classList.add('hidden');
+    };
 
     window.handleSaveOdo = async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
-      const rawVal = Number(document.getElementById('in-current-odo').value) || 0;
-      const inputUnit = document.getElementById('in-current-odo-unit').value;
-      currentOdometer = inputUnit === 'mi' ? Math.round(rawVal * KM_PER_MILE) : Math.round(rawVal);
-      await saveUserSettings();
+      const val = Number(document.getElementById('in-current-odo').value) || 0;
+      const unit = document.getElementById('in-current-odo-unit').value;
+      currentOdometer = unit === 'mi' ? Math.round(val * KM_PER_MILE) : Math.round(val);
       closeOdoModal();
       renderDashboard();
-      showToast('បានរក្សាទុកចម្ងាយបច្ចុប្បន្នលើ Google!');
+      renderAutoFluidsTracker();
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { currentOdometer }, { merge: true });
+          showToast('បានរក្សាទុកចម្ងាយបច្ចុប្បន្ន!');
+        } catch (err) {
+          showToast('មានបញ្ហាក្នុងការរក្សាទុក!', true);
+        }
+      }
     };
 
-    // Record Modal
-    window.openRecordModal = (defaultCategory = 'engine_oil') => {
-      if (!currentUser) { showToast('សូម Log in ជាមួយ Google ជាមុនសិន!', true); return; }
-      document.getElementById('in-rec-id').value = '';
-      document.getElementById('in-rec-category').value = defaultCategory;
-      document.getElementById('in-rec-date').value = new Date().toISOString().slice(0, 10);
-      document.getElementById('in-rec-cost').value = '';
-      document.getElementById('in-rec-odo').value = currentOdometer ? toDisplayDist(currentOdometer) : '';
-      document.getElementById('in-rec-next-odo').value = '';
-      document.getElementById('in-rec-notes').value = '';
+    window.openRecordModal = (presetCategory = null, editId = null) => {
+      const modal = document.getElementById('record-modal');
       document.querySelectorAll('.rec-unit-lbl').forEach(el => el.textContent = displayUnit);
-      document.getElementById('record-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (editId) {
+        const rec = records.find(r => r.id === editId);
+        if (rec) {
+          document.getElementById('in-rec-id').value = rec.id;
+          document.getElementById('in-rec-category').value = rec.category;
+          document.getElementById('in-rec-date').value = rec.date || '';
+          document.getElementById('in-rec-cost').value = rec.cost || '';
+          document.getElementById('in-rec-odo').value = rec.odometer ? toDisplayDist(rec.odometer) : '';
+          document.getElementById('in-rec-next-odo').value = rec.nextOdometer ? toDisplayDist(rec.nextOdometer) : '';
+          document.getElementById('in-rec-notes').value = rec.notes || '';
+        }
+      } else {
+        document.getElementById('in-rec-id').value = '';
+        document.getElementById('in-rec-category').value = presetCategory || 'engine_oil';
+        document.getElementById('in-rec-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('in-rec-cost').value = '';
+        document.getElementById('in-rec-odo').value = currentOdometer > 0 ? toDisplayDist(currentOdometer) : '';
+        document.getElementById('in-rec-next-odo').value = '';
+        document.getElementById('in-rec-notes').value = '';
+      }
+      modal.classList.remove('hidden');
     };
-    window.closeRecordModal = () => document.getElementById('record-modal').classList.add('hidden');
+
+    window.closeRecordModal = () => {
+      document.getElementById('record-modal').classList.add('hidden');
+    };
 
     window.handleSaveRecord = async (e) => {
       e.preventDefault();
-      if (!currentUser || !db) { showToast('សូម Log in ជាមួយ Google ជាមុនសិន!', true); return; }
+      if (!currentUser || !db) {
+        showToast('សូម Log in ជាមួយ Google ជាមុន!', true);
+        return;
+      }
       const id = document.getElementById('in-rec-id').value || ('rec_' + Date.now());
-      const rec = {
+      const category = document.getElementById('in-rec-category').value;
+      const date = document.getElementById('in-rec-date').value;
+      const cost = parseFloat(document.getElementById('in-rec-cost').value) || 0;
+      const odoInput = Number(document.getElementById('in-rec-odo').value) || 0;
+      const nextOdoInput = document.getElementById('in-rec-next-odo').value;
+      const odometer = fromDisplayDist(odoInput);
+
+      const fluidDef = FLUID_ITEMS.find(f => f.key === category);
+      let nextOdometer = 0;
+      if (nextOdoInput) {
+        nextOdometer = fromDisplayDist(Number(nextOdoInput));
+      } else if (fluidDef) {
+        nextOdometer = odometer + fluidDef.intervalKm;
+      }
+
+      const payload = {
         id,
-        category: document.getElementById('in-rec-category').value,
-        date: document.getElementById('in-rec-date').value,
-        cost: Number(document.getElementById('in-rec-cost').value) || 0,
-        odometer: fromDisplayDist(document.getElementById('in-rec-odo').value),
-        nextOdometer: fromDisplayDist(document.getElementById('in-rec-next-odo').value),
-        notes: document.getElementById('in-rec-notes').value.trim()
+        category,
+        date,
+        cost,
+        odometer,
+        nextOdometer,
+        notes: document.getElementById('in-rec-notes').value.trim(),
+        updatedAt: Date.now()
       };
 
       try {
-        const recRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'records', id);
-        await setDoc(recRef, rec);
+        await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'records', id), payload);
+        if (odometer > currentOdometer) {
+          currentOdometer = odometer;
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { currentOdometer }, { merge: true });
+        }
         closeRecordModal();
-        showToast('បានរក្សាទុកកំណត់ត្រាលើ Google រួចរាល់!');
+        showToast('បានរក្សាទុកកំណត់ត្រា!');
       } catch (err) {
         console.error(err);
         showToast('បរាជ័យក្នុងការរក្សាទុក!', true);
@@ -812,23 +712,262 @@
         await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'records', id));
         showToast('បានលុបកំណត់ត្រា!');
       } catch (err) {
-        console.error(err);
         showToast('បរាជ័យក្នុងការលុប!', true);
       }
     };
 
-    window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      if (auth) {
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          updateAuthUI(user);
-          if (user) loadUserData(user);
-        });
+    function renderDashboard() {
+      document.getElementById('dash-odo').textContent = toDisplayDist(currentOdometer).toLocaleString();
+      document.getElementById('dash-odo-unit').textContent = displayUnit;
+      const altVal = displayUnit === 'km'
+        ? `≈ ${Math.round(currentOdometer / KM_PER_MILE).toLocaleString()} mi`
+        : `≈ ${Math.round(currentOdometer).toLocaleString()} km`;
+      document.getElementById('dash-odo-alt').textContent = currentOdometer > 0 ? altVal : '';
+      document.getElementById('auto-odo-label').textContent = formatDist(currentOdometer);
+
+      const totalSpent = records.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+      document.getElementById('dash-total-spent').textContent = `$${totalSpent.toFixed(2)}`;
+      document.getElementById('dash-records-count').textContent = `${records.length} កំណត់ត្រា`;
+
+      const oilRecords = records
+        .filter(r => r.category === 'engine_oil')
+        .sort((a, b) => (b.odometer || 0) - (a.odometer || 0));
+
+      const badge = document.getElementById('dash-oil-badge');
+      if (oilRecords.length > 0) {
+        const last = oilRecords[0];
+        const next = last.nextOdometer || (last.odometer + 5000);
+        const remaining = next - currentOdometer;
+        document.getElementById('dash-last-oil').textContent = formatDist(last.odometer);
+        document.getElementById('dash-last-oil-date').textContent = last.date || '—';
+        document.getElementById('dash-next-oil').textContent = formatDist(next);
+        document.getElementById('dash-next-oil-sub').textContent = remaining > 0
+          ? `នៅសល់ ${formatDist(remaining)} ទៀត`
+          : `ហួស ${formatDist(Math.abs(remaining))} ហើយ!`;
+
+        if (remaining <= 0) {
+          badge.textContent = 'ដល់ពេលប្តូរ!';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700';
+        } else if (remaining <= 1000) {
+          badge.textContent = 'ជិតដល់ពេល';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+        } else {
+          badge.textContent = 'នៅល្អ';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        }
       } else {
-        updateAuthUI(null);
+        document.getElementById('dash-last-oil').textContent = '—';
+        document.getElementById('dash-last-oil-date').textContent = 'មិនទាន់មានទិន្នន័យ';
+        document.getElementById('dash-next-oil').textContent = '—';
+        document.getElementById('dash-next-oil-sub').textContent = 'រៀងរាល់ 5,000 km';
+        badge.textContent = 'មិនទាន់មាន';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
       }
-    });
+    }
+
+    function renderAutoFluidsTracker() {
+      const grid = document.getElementById('auto-fluids-grid');
+      if (!grid) return;
+      grid.innerHTML = FLUID_ITEMS.map(item => {
+        const lastRec = records
+          .filter(r => r.category === item.key)
+          .sort((a, b) => (b.odometer || 0) - (a.odometer || 0))[0];
+
+        let statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">មិនទាន់មាន</span>`;
+        let detailHtml = `<p class="text-[11px] text-slate-400">ចុចប៊ូតុង «បំពេញ» ដើម្បីកត់ត្រាថ្ងៃប្តូរចុងក្រោយ</p>`;
+        let barPct = 0;
+        let barColor = 'bg-slate-200';
+
+        if (lastRec) {
+          const next = lastRec.nextOdometer || (lastRec.odometer + item.intervalKm);
+          const remaining = next - currentOdometer;
+          const used = Math.max(0, currentOdometer - lastRec.odometer);
+          barPct = Math.min(100, Math.round((used / (next - lastRec.odometer || item.intervalKm)) * 100));
+
+          if (remaining <= 0) {
+            statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">ដល់ពេលប្តូរ!</span>`;
+            barColor = 'bg-red-500';
+          } else if (remaining <= item.intervalKm * 0.2) {
+            statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">ជិតដល់ពេល</span>`;
+            barColor = 'bg-amber-500';
+          } else {
+            statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">នៅល្អ</span>`;
+            barColor = 'bg-emerald-500';
+          }
+
+          detailHtml = `
+            <div class="text-[11px] text-slate-600 space-y-0.5">
+              <p>ប្តូរចុងក្រោយ៖ <strong>${formatDist(lastRec.odometer)}</strong> (${lastRec.date || '—'})</p>
+              <p>ប្តូរលើកក្រោយ៖ <strong>${formatDist(next)}</strong> — ${remaining > 0 ? `<span class="text-emerald-700 font-semibold">នៅសល់ ${formatDist(remaining)}</span>` : `<span class="text-red-600 font-bold">ហួស ${formatDist(Math.abs(remaining))}!</span>`}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0">
+                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-slate-900 leading-tight">${item.label}</h3>
+                  <p class="text-[10px] text-slate-500">រៀងរាល់ ${formatDist(item.intervalKm)}</p>
+                </div>
+              </div>
+              ${statusBadge}
+            </div>
+            ${detailHtml}
+            <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} transition-all" style="width: ${barPct}%"></div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="openRecordModal('${item.key}')" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700">
+                ${lastRec ? 'កែ / កត់ត្រាថ្មី' : 'បំពេញថ្ងៃប្តូរ'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRecords() {
+      const list = document.getElementById('records-list');
+      if (!list) return;
+      if (records.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">មិនទាន់មានកំណត់ត្រាថែទាំទេ។ ចុច «+ បន្ថែមកំណត់ត្រាថ្មី» ដើម្បីចាប់ផ្តើម។</div>`;
+        return;
+      }
+      const sorted = [...records].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.odometer || 0) - (a.odometer || 0));
+      list.innerHTML = sorted.map(r => {
+        const def = FLUID_ITEMS.find(f => f.key === r.category);
+        const label = def ? def.label : 'ផ្សេងៗ';
+        return `
+          <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-50">
+            <div class="space-y-0.5">
+              <p class="font-bold text-slate-900">${label} <span class="font-normal text-slate-400">• ${r.date || '—'}</span></p>
+              <p class="text-slate-600">ចម្ងាយ៖ <strong>${formatDist(r.odometer)}</strong> ${r.nextOdometer ? `→ លើកក្រោយ ${formatDist(r.nextOdometer)}` : ''}</p>
+              ${r.notes ? `<p class="text-[11px] text-slate-500">${r.notes}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-center">
+              <span class="font-bold text-emerald-700">$${(Number(r.cost) || 0).toFixed(2)}</span>
+              <button onclick="openRecordModal(null, '${r.id}')" class="text-slate-500 hover:text-emerald-600 font-semibold">កែ</button>
+              <button onclick="deleteRecord('${r.id}')" class="text-slate-400 hover:text-red-600 font-semibold">លុប</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('diy-checklist-container');
+      if (!container) return;
+      container.innerHTML = DIY_ITEMS.map((text, idx) => {
+        const checked = !!diyChecked[idx];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100 transition text-xs">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist(${idx}, this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${text}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    window.toggleChecklist = async (idx, val) => {
+      diyChecked[idx] = val;
+      renderChecklist();
+      if (currentUser && db) {
+        setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { diyChecked }, { merge: true }).catch(() => {});
+      }
+    };
+
+    window.resetChecklist = async () => {
+      diyChecked = {};
+      renderChecklist();
+      if (currentUser && db) {
+        setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'general'), { diyChecked: {} }, { merge: true }).catch(() => {});
+      }
+    };
+
+    window.signInWithGoogle = async () => {
+      if (!auth) {
+        showToast('មិនទាន់មានការកំណត់ Firebase Config ទេ!', true);
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+        showToast('បានចូលដោយ Google ជោគជ័យ!');
+      } catch (err) {
+        console.error(err);
+        if (err.code === 'auth/unauthorized-domain') {
+          showToast('Domain នេះមិនទាន់បានបន្ថែមក្នុង Firebase Authorized domains ទេ!', true);
+        } else {
+          showToast('បរាជ័យក្នុងការ Log in៖ ' + err.message, true);
+        }
+      }
+    };
+
+    window.signOutUser = async () => {
+      if (!auth) return;
+      await signOut(auth);
+      showToast('បានចាកចេញពីគណនី Google!');
+    };
+
+    function subscribeUserData(uid) {
+      if (unsubscribeRecords) unsubscribeRecords();
+      const settingsRef = doc(db, 'artifacts', appId, 'users', uid, 'settings', 'general');
+      getDoc(settingsRef).then(snap => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.currentOdometer === 'number') currentOdometer = data.currentOdometer;
+          if (data.displayUnit === 'mi' || data.displayUnit === 'km') displayUnit = data.displayUnit;
+          if (data.diyChecked) diyChecked = data.diyChecked;
+        }
+        renderDashboard();
+        renderAutoFluidsTracker();
+        renderChecklist();
+      }).catch(() => {});
+
+      const recordsRef = collection(db, 'artifacts', appId, 'users', uid, 'records');
+      unsubscribeRecords = onSnapshot(recordsRef, snap => {
+        records = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderDashboard();
+        renderAutoFluidsTracker();
+        renderRecords();
+      });
+    }
+
+    if (auth) {
+      onAuthStateChanged(auth, user => {
+        currentUser = user;
+        const gate = document.getElementById('auth-gate');
+        const content = document.getElementById('tracker-content');
+        const loginBtn = document.getElementById('btn-google-login');
+        const profile = document.getElementById('user-profile');
+
+        if (user) {
+          gate.classList.add('hidden');
+          content.classList.remove('hidden');
+          loginBtn.classList.add('hidden');
+          profile.classList.remove('hidden');
+          document.getElementById('user-photo').src = user.photoURL || 'https://placehold.co/48x48/10b981/ffffff?text=U';
+          document.getElementById('user-name').textContent = user.displayName || 'User';
+          subscribeUserData(user.uid);
+        } else {
+          if (unsubscribeRecords) unsubscribeRecords();
+          records = [];
+          gate.classList.remove('hidden');
+          content.classList.add('hidden');
+          loginBtn.classList.remove('hidden');
+          profile.classList.add('hidden');
+        }
+      });
+    }
+
+    renderChecklist();
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
