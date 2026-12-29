@@ -345,22 +345,41 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg border border-slate-700 flex items-center gap-2"></div>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg border bg-slate-900 border-slate-700"></div>
 
+  <!-- Firebase & App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'prius-2008-default';
-    let app, auth, db;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'prius-2008-full';
+    let app = null;
+    let auth = null;
+    let db = null;
     let currentUser = null;
     let unsubscribeRecords = null;
 
-    if (typeof __firebase_config !== 'undefined') {
+    // =========================================================================
+    // ដាក់ Firebase Config ផ្ទាល់ខ្លួនរបស់អ្នកនៅទីនេះ (បើបើកលើ GitHub Pages)
+    // =========================================================================
+    const MY_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAapWhReASnD0h9MktBewUPdG9yyyd425U",
+      authDomain: "prius-2008-full.firebaseapp.com",
+      projectId: "prius-2008-full",
+      storageBucket: "prius-2008-full.firebasestorage.app",
+      messagingSenderId: "772535845513",
+      appId: "1:772535845513:web:22d40cdad9c28edd177c58",
+      measurementId: "G-ZY1BQH1XVV"
+    };
+
+    const resolvedFirebaseConfig = (typeof __firebase_config !== 'undefined')
+      ? JSON.parse(__firebase_config)
+      : (MY_FIREBASE_CONFIG.apiKey ? MY_FIREBASE_CONFIG : null);
+
+    if (resolvedFirebaseConfig) {
       try {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        app = initializeApp(firebaseConfig);
+        app = initializeApp(resolvedFirebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
       } catch (e) {
