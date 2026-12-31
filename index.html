@@ -578,12 +578,42 @@
     ];
 
     const DIY_ITEMS = [
-      'ឆែកកម្រិតប្រេងម៉ាស៊ីន (Dipstick)',
-      'ឆែកទឹកស្អំទាំង ២ ធុង (Engine & Inverter Coolant)',
-      'ឆែកចលនាទឹកវិលក្នុងធុង Inverter (បូមទឹកដំណើរការល្អ)',
-      'ឆែកសម្ពាធកង់ទាំង ៤ (2.4 bar / 35 PSI)',
-      'ឆែកភ្លើងបំភ្លឺជុំវិញឡាន (មុខ, ក្រោយ, ហ្វ្រាំង)',
-      'មើលក្រោមឡានក្រែងមានតំណក់ប្រេង ឬទឹកស្រក់'
+      {
+        title: 'ឆែកកម្រិតប្រេងម៉ាស៊ីន (Dipstick)',
+        status: 'ពេលរលត់ & ត្រជាក់',
+        statusColor: 'bg-sky-100 text-sky-700 border-sky-200',
+        safety: 'ត្រូវចតលើទីរាបស្មើ រង់ចាំក្រោយរលត់ម៉ាស៊ីនយ៉ាងតិច ៥–១០ នាទី។ ជៀសវាងប៉ះផ្ទាល់នឹងបំពង់ផ្សែង/ម៉ាស៊ីនក្តៅ (អាចរលាក)។'
+      },
+      {
+        title: 'ឆែកទឹកស្អំទាំង ២ ធុង (Engine & Inverter Coolant)',
+        status: 'ពេលរលត់ & ត្រជាក់',
+        statusColor: 'bg-sky-100 text-sky-700 border-sky-200',
+        safety: '⚠️ ហាមបើកគម្របធុងទឹកស្អំពេលម៉ាស៊ីនក្តៅដាច់ខាត! សម្ពាធចំហាយទឹកក្តៅអាចផ្ទុះបាញ់រលាកមុខ/ដៃ។ គ្រាន់តែមើលកម្រិតពីខាងក្រៅធុងឱ្យនៅចន្លោះ LOW - FULL។'
+      },
+      {
+        title: 'ឆែកចលនាទឹកវិលក្នុងធុង Inverter (បូមទឹកដំណើរការល្អ)',
+        status: 'បើកភ្លើង IG-ON (ឬ READY)',
+        statusColor: 'bg-amber-100 text-amber-800 border-amber-200',
+        safety: 'វិធីសុវត្ថិភាព ១០០%៖ ចុចប៊ូតុង POWER ២ ដងដោយ «មិនជាន់ហ្វ្រាំង» (IG-ON Mode) ដើម្បីឱ្យបូមទឹកអគ្គិសនីវិល តែម៉ាស៊ីនសាំងមិនឆេះទេ។ (⚠️ បើបញ្ឆេះ READY ម៉ាស៊ីនសាំងអាចលោតរោទ៍ឡើងដោយស្វ័យប្រវត្តិ ទោះបីដំបូងឃើញវាស្ងាត់ក៏ដោយ ដូច្នេះហាមដាក់ដៃ ឬសក់ជិតកង្ហារ/ខ្សែពាន!)'
+      },
+      {
+        title: 'ឆែកសម្ពាធកង់ទាំង ៤ (2.4 bar / 35 PSI)',
+        status: 'ពេលរលត់ & កង់ត្រជាក់',
+        statusColor: 'bg-sky-100 text-sky-700 border-sky-200',
+        safety: 'គួរវាស់ពេលព្រឹកមុនចេញដំណើរ (កង់ត្រជាក់) ដើម្បីឱ្យលេខសម្ពាធត្រឹមត្រូវ។ បើវាស់ក្រោយរត់ឆ្ងាយ ខ្យល់រីកមាឌនឹងឡើង 2–4 PSI។'
+      },
+      {
+        title: 'ឆែកភ្លើងបំភ្លឺជុំវិញឡាន (មុខ, ក្រោយ, ហ្វ្រាំង)',
+        status: 'ពេលបើកភ្លើង ON / READY',
+        statusColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+        safety: 'ប្រាកដថាឡាននៅលេខ P និងជាន់ហ្វ្រាំងដៃ។ បើឆែកភ្លើងហ្វ្រាំងម្នាក់ឯង អាចយកកញ្ចក់មើល ឬចតថយក្រោយក្បែរជញ្ជាំង។'
+      },
+      {
+        title: 'មើលក្រោមឡានក្រែងមានតំណក់ប្រេង ឬទឹកស្រក់',
+        status: 'ពេលរលត់',
+        statusColor: 'bg-sky-100 text-sky-700 border-sky-200',
+        safety: '⚠️ ហាមលូនចូលក្រោមឡានដោយប្រើដំបូលកន្ទុយ/ដំរីស្ទូចតែម្ខាង។ គ្រាន់តែឈរមើលពីចំហៀង ឬពិនិត្យដានសើមនៅលើដីក្រោយចតចោលពេលព្រឹក។'
+      }
     ];
 
     function toDisplayDist(kmVal) {
@@ -928,12 +958,20 @@
     function renderChecklist() {
       const container = document.getElementById('diy-checklist-container');
       if (!container) return;
-      container.innerHTML = DIY_ITEMS.map((text, idx) => {
+      container.innerHTML = DIY_ITEMS.map((item, idx) => {
         const checked = !!diyChecked[idx];
         return `
-          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100 transition text-xs">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist(${idx}, this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${text}</span>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100/80 transition text-xs">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist(${idx}, this.checked)" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 shrink-0" />
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="${checked ? 'line-through text-slate-400' : 'text-slate-900 font-bold'} text-[13px]">${item.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${item.statusColor}">${item.status}</span>
+              </div>
+              <p class="text-[11px] leading-relaxed ${checked ? 'text-slate-400' : 'text-slate-600'}">
+                <strong class="${checked ? 'text-slate-400' : 'text-slate-700'}">🛡️ ការពារហានិភ័យ៖</strong> ${item.safety}
+              </p>
+            </div>
           </label>
         `;
       }).join('');
